@@ -1,0 +1,45 @@
+# Production-style deployment: Caddy terminates TLS (automatic certificates)
+# and forwards to the sync server on a private network. See docs/DEPLOYMENT.md.
+#
+#   SYNC_DOMAIN=sync.example.com docker compose up -d
+#   docker compose exec sync inkcove-sync-server admin create-account --name me
+services:
+  sync:
+    build: .
+    image: inkcove-sync-server:local
+    restart: unless-stopped
+    environment:
+      INKCOVE_SYNC_ALLOW_PLAIN_HTTP: "true"        # only reachable through Caddy
+      INKCOVE_SYNC_TRUSTED_PROXIES: "172.16.0.0/12"
+      INKCOVE_SYNC_METRICS_LISTEN: ":9090"
+      INKCOVE_SYNC_RETENTION_DAYS: "90"
+    volumes:
+      - sync-data:/data
+    tmpfs:
+      - /tmp
+    networks: [internal]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/inkcove-sync-server", "healthcheck"]
+      interval: 1m
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SYNC_DOMAIN: ${SYNC_DOMAIN:?set SYNC_DOMAIN to the public host name}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks: [internal]
+    depends_on: [sync]
+
+volumes:
+  sync-data:
+  caddy-data:
+
+networks:
+  internal:

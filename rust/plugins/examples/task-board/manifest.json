@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 3,
+  "id": "example.task-board",
+  "name": "任务看板",
+  "version": "1.0.0",
+  "description": "演示完整的视图控件（表单、输入框、选择、开关、标签页、表格、树）、视图状态、对话框、菜单贡献点、上下文键与 when 条件。",
+  "author": "Inkcove",
+  "main": "main.js",
+  "exports": ["count"],
+  "engines": { "inkcove": ">=1.4.0" },
+  "permissions": ["plugin-storage", "workspace-read"],
+  "activationEvents": ["onStartup"],
+  "contributes": {
+    "commands": [
+      { "id": "example.task-board.open", "title": "示例：打开任务看板", "category": "示例插件" },
+      { "id": "example.task-board.quickAdd", "title": "示例：快速添加任务", "category": "示例插件" },
+      {
+        "id": "example.task-board.addFile",
+        "title": "示例：为此文件创建任务",
+        "category": "示例插件",
+        "enablement": "!example.task-board.busy"
+      },
+      {
+        "id": "example.task-board.clearDone",
+        "title": "示例：清除已完成任务",
+        "category": "示例插件",
+        "enablement": "example.task-board.doneCount > 0"
+      },
+      { "id": "example.task-board.refresh", "title": "刷新", "category": "示例插件" }
+    ],
+    "keybindings": [
+      { "command": "example.task-board.quickAdd", "key": "Ctrl+Alt+K", "when": "workspaceOpen" }
+    ],
+    "views": [{ "id": "tasks", "slot": "right-sidebar", "title": "任务看板" }],
+    "menus": {
+      "commandPalette": [
+        { "command": "example.task-board.addFile", "when": "false" },
+        { "command": "example.task-board.refresh", "when": "false" }
+      ],
+      "editor/context": [
+        { "command": "example.task-board.addFile", "when": "resourceExtname == .md", "group": "task" }
+      ],
+      "explorer/context": [
+        { "command": "example.task-board.addFile", "when": "!menuDirectory", "group": "task" }
+      ],
+      "view/title": [
+        { "command": "example.task-board.clearDone", "when": "view == tasks" },
+        { "command": "example.task-board.refresh", "when": "view == tasks" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "inkcove-surface-pack"
+description = "Inkcove 原生界面扩展参考示例（cdylib 动态库插件）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+mochi-ui-kit = { path = "../mochi-ui-kit" }

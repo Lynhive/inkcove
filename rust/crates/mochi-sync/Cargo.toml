@@ -1,0 +1,50 @@
+[package]
+name = "mochi-sync"
+description = "墨池本地优先端到端加密云同步引擎"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["native-tls"]
+# Windows 使用系统 TLS 栈；Android 无系统栈时启用 rustls。
+native-tls = ["ureq/native-tls"]
+rustls = ["ureq/rustls"]
+
+[dependencies]
+mochi-platform = { path = "../mochi-platform" }
+anyhow.workspace = true
+chrono.workspace = true
+base64 = "=0.23.1"
+serde.workspace = true
+serde_json.workspace = true
+# 仅使用经过审计的 RustCrypto / dalek 原语；参见 sync-server/docs/DESIGN.md §6.2。
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+hmac = "0.12"
+sha2 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }
+zeroize = { version = "1", features = ["derive"] }
+fastcdc = "3"
+bip39 = "2"
+flate2 = "1"
+unicode-normalization = "0.1"
+# 与 mochi-core 保持一致版本，避免重复链接多份底层库。
+rusqlite = { version = "0.41.0", features = ["bundled"] }
+ureq = { version = "3.4.0", default-features = false, features = ["json"] }
+url = "2.5.9"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }

@@ -1,0 +1,5 @@
+{
+  "app.ai.folder_prompts.global": "Global prompt",
+  "app.ai.folder_prompts.folder": "Folder prompt",
+  "app.ai.folder_prompts.folder_missing": "Folder not found"
+}

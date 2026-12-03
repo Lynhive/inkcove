@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 3,
+  "id": "example.word-count",
+  "name": "状态栏字数",
+  "version": "1.0.0",
+  "description": "在状态栏显示活动文档的中文字数与段落数，保存或切换文档时更新。",
+  "author": "Inkcove",
+  "main": "main.js",
+  "activationEvents": ["onStartup"],
+  "permissions": ["workspace-read"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.word-count.refresh",
+        "title": "示例：刷新字数统计",
+        "category": "示例插件"
+      }
+    ]
+  }
+}

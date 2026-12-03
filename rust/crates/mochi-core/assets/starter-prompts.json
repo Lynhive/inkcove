@@ -1,0 +1,296 @@
+[
+  {
+    "id": "workbench-overview",
+    "questionZh": "Inkcove除了写笔记，还藏了哪些实用功能？",
+    "questionEn": "Besides note-taking, what hidden workbench features does Inkcove have?",
+    "answerZh": "除写笔记外，还可以使用以下功能：\n\n- **文档三视图**：打开 `.md` 或 `.mc` 笔记，点击顶栏右侧的 `⋯`，切换「文稿 / 思维导图 / 演示文稿」。\n- **文件夹即多维表格**：为笔记目录创建 `.folder.mcb`，用表格和看板管理笔记，并与 YAML Frontmatter 属性双向同步。\n- **桌面卡片**：添加文件夹映射、叠放与自动整理、工作区和 Everything 搜索、边缘抽屉或自定义小组件。\n- **互动图表与动画**：在对话或笔记中使用滑块模拟器、图表和可单步操作的动画。\n- **图片文字识别（OCR）**：搜索本地截图和扫描版 PDF 中识别出的文字，点击结果跳转并高亮相关区域。\n- **自动化与扩展**：可视化工作流、Python / PowerShell / CMD 脚本、代码插件、四合一时光机、端到端加密同步、MCP 连接、浏览器扩展、外部 CLI / IDE 会话查看，以及 `.exam` 试卷。",
+    "answerEn": "You can also use these features:\n\n- **Document views**: Open a `.md` or `.mc` note and click `⋯` in the top bar to switch between Manuscript, Mind Map, and Presentation.\n- **Folder-as-Base**: Create a `.folder.mcb` for a note folder, manage its notes in table or board views, and sync properties with YAML frontmatter.\n- **Desktop Cards**: Add folder grids, stacks and auto-organize, workspace and Everything search, edge drawers, or custom widgets.\n- **Interactive charts and animations**: Use slider simulations, charts, and step-by-step animations inside chats or notes.\n- **Image text recognition (OCR)**: Search recognized text in local screenshots and scanned PDFs, then open a match to jump to and highlight the relevant area.\n- **Automation and extensions**: Visual workflows, Python / PowerShell / CMD scripts, code plugins, 4-in-1 Time Machine, E2EE sync, MCP connections, the browser extension, external CLI / IDE chat history, and `.exam` quizzes."
+  },
+  {
+    "id": "pure-markdown-mode",
+    "questionZh": "我习惯纯 Markdown，怎么让新建文档默认保存为 .md？",
+    "questionEn": "I prefer plain Markdown—how do I make new notes default to .md?",
+    "answerZh": "新建普通笔记默认使用 Markdown（`.md`），可直接配合 Obsidian、VS Code 和 Git 使用。\n\n在「设置 → 自定义设置 → 编辑器布局 → 新建笔记格式」可选择 Markdown（`.md`）或增强笔记（`.mc`）。已有笔记保留原格式；Markdown 笔记使用扩展排版后会自动升级为 `.mc`。",
+    "answerEn": "New notes use Markdown (`.md`) by default and work with Obsidian, VS Code, and Git.\n\nChoose **Markdown (.md)** or **Enhanced note (.mc)** in **Settings → Customization → Editor layout → New note format**. Existing notes keep their format. Markdown notes automatically upgrade to `.mc` when extended formatting is used."
+  },
+  {
+    "id": "doc-three-lens",
+    "questionZh": "怎么把一篇普通笔记一键切成思维导图或 PPT 演示模式？",
+    "questionEn": "How do I switch a normal note into Mind Map or Presentation mode?",
+    "answerZh": "Inkcove内置了「文档三视图」功能，入口收纳在文档顶栏右侧：\n\n1. 打开任意 `.md` 或 `.mc` 笔记；\n2. 点击文档顶栏最右侧的 **`⋯`（更多）** 菜单；\n3. 在 **文稿 / 思维导图 / 演示文稿** 三种视图间一键切换：\n   - **思维导图**：把标题层级和列表双向精确映射为导图，在导图里编辑会无损写回原 Markdown，保留正文和代码块；\n   - **演示文稿**：自动按 `##` 二级标题或 `---` 分隔线分页（不会误切代码块里的 `---`），直接进入演讲舞台模式。",
+    "answerEn": "Inkcove includes a built-in three-view Doc Lens tucked into the document top bar:\n\n1. Open any `.md` or `.mc` note;\n2. Click the **`⋯` (More)** button on the right side of the document top bar;\n3. Switch instantly between **Manuscript**, **Mind Map**, and **Presentation**:\n   - **Mind Map**: Maps headings and lists bidirectionally to an editable mind map without losing prose or code blocks;\n   - **Presentation**: Splits slides automatically on `##` headings or `---` dividers (code-fence aware) for full-stage presenting."
+  },
+  {
+    "id": "folder-as-base",
+    "questionZh": "怎么把一个普通笔记文件夹直接变成多维表格来筛选和管理？",
+    "questionEn": "How can I turn an ordinary folder of notes into a live multidimensional table?",
+    "answerZh": "Inkcove支持 **「文件夹即多维表格（Folder-as-Base）」** 双向实时投影：\n\n- 为任意本地笔记目录启用后，会生成伴生配置 `.folder.mcb`，文件夹中的 `.md` / `.mc` 笔记自动映射为表格行；\n- **文件名**映射为主标题列，在表格里重命名会同步重命名磁盘文件；\n- **其余列**与每篇笔记顶部的 YAML Frontmatter 属性双向同步，且完整保留注释、行序和未纳管字段；\n- 在表格视图或看板视图里可直接筛选、分组、排序，点击行详情下半屏就能直接编辑原 `.md` 正文，不会复制出第二份文件。",
+    "answerEn": "Inkcove supports **Folder-as-Base**, a two-way live projection for any local note directory:\n\n- Enabling it creates a `.folder.mcb` sidecar projecting all `.md` / `.mc` notes in that folder as table records;\n- **File names** map to the primary title column (renaming updates the file on disk);\n- **Other columns** sync bidirectionally with each note's YAML frontmatter while preserving comments, key order, and unmanaged fields;\n- Filter, sort, and group in Table or Kanban views, and edit the original Markdown body directly in the lower detail pane without duplicating files."
+  },
+  {
+    "id": "desktop-file-grid",
+    "questionZh": "怎么把桌面或下载文件夹映射成悬浮文件格子，还能自动整理？",
+    "questionEn": "How do I map my Desktop or Downloads folder into a floating file grid with auto-organize?",
+    "answerZh": "Inkcove自带独立的 Windows 桌面卡片系统，入口在主窗口右上角的桌面控制图标：\n\n1. 打开 **桌面卡片管理**，新建卡片或分页，模块选择 **文件夹映射（Folder）** 并挑选本地目录（如桌面或下载目录）；\n2. 格子支持网格/列表切换、名称过滤、按名称/修改时间/类型/手动排序、按类型分组与手动叠放，并支持 `Ctrl+C/X/V`、`F2`、`Delete`、`Backspace` 与跨应用拖出；\n3. 点击文件夹卡片菜单可以先预览目标清单再**整理现有文件**，或按需开启对新增稳定文件的**自动整理**；\n4. 仅扫描当前层元数据且跳过 `.git`/`.mochi`，**删除卡片绝不会删除真实文件**。",
+    "answerEn": "Inkcove includes a native Windows floating Desktop Cards engine accessible from the top-right desktop control icon:\n\n1. Open **Desktop Cards**, create a card/page with the **Folder** module, and pick any local folder (such as Desktop or Downloads);\n2. Use grid/list views, name filtering, sorting, type grouping, manual stacks, shortcuts (`Ctrl+C/X/V`, `F2`, `Delete`, `Backspace`), and drag-out to other apps;\n3. Preview the plan before organizing existing files, or opt in to **Auto-Organize** for newly stabilized files from the card menu;\n4. Only top-level metadata is scanned (skipping `.git`/`.mochi`), and **deleting a card never deletes your files**."
+  },
+  {
+    "id": "desktop-utility-cards",
+    "questionZh": "桌面卡片怎么使用 Everything 搜索？",
+    "questionEn": "How do I use Everything search in Desktop Cards?",
+    "answerZh": "可以把聚合搜索和文件格子、日程待办放在同一张多分页桌面卡片里：\n\n- **聚合搜索（Search）**：先安装并启动 Everything，再在卡片中添加“聚合搜索”模块。输入关键词即可同时搜索 Inkcove 工作区和 Everything 的本地文件索引；按 Enter 打开首条结果，或点击结果打开对应项。\n\n配置好 API 后，可以直接对 Agent 说“帮我建一张带时钟和今日日程的桌面卡片”。",
+    "answerEn": "Yes. A multi-page Desktop Card can include Unified Search, folder grids, and schedules:\n\n- **Unified Search**: Install and start Everything, then add Unified Search to the card. Enter a keyword to search the Inkcove workspace and the local Everything file index. Press Enter to open the first result, or click a result to open it.\n\nAfter configuring an API, you can ask the Agent, \"Create a desktop card with a clock and today's schedule.\""
+  },
+  {
+    "id": "desktop-edge-dock",
+    "questionZh": "怎么把常用笔记、待办或快捷图标收纳到屏幕边缘自动隐藏？",
+    "questionEn": "How do I dock notes, tasks, or app shortcuts to a screen edge as an auto-hide drawer?",
+    "answerZh": "桌面卡片支持 **边缘抽屉（Edge Dock）** 和 **图标收纳器**：\n\n- 在任意桌面卡片的外观设置中开启 **边缘吸附 / 边缘抽屉（`edgeDock`）**，还可以调节吸附滑出速度（立即 / 快 / 慢 / 缓慢）；\n- 卡片拖到屏幕边缘后会自动收起，鼠标滑到边缘即可顺滑展开，需要常驻时可点击置顶（`pinned`）；\n- 选择 **图标收纳器** 模板则可以用紧凑网格收纳常用软件、脚本、文件夹或工作区入口，支持长按拖动调整顺序。",
+    "answerEn": "Desktop Cards support both **Edge Dock** and an **Icon Organizer**:\n\n- Enable **Edge Dock (`edgeDock`)** in a card's appearance settings and pick your preferred slide speed (instant, fast, slow, gentle);\n- Drag the card to a screen edge so it hides automatically and reveals on hover, or pin it when needed;\n- Use the **Shortcuts / Icon Organizer** module to neatly arrange apps, folders, and workspace links with drag-to-reorder."
+  },
+  {
+    "id": "desktop-studio-ugc",
+    "questionZh": "桌面卡片能自己拼时钟、进度条和数据小组件，甚至复用分享吗？",
+    "questionEn": "Can I build custom clock, progress, and live data widgets on Desktop Cards and reuse them?",
+    "answerZh": "可以！桌面卡片内置 **Studio 交互画布** 与 **UGC 组件库**：\n\n- 在自定义分页里可自由摆放文字、数字/指针时钟、日期、按钮、快捷方式、计时器、迷你 AI 对话框以及 **数据绑定组件（`data`）**；\n- 数据组件可直接绑定日程、收集箱、文档、多维表格或画布，支持 **列表、大数字计数、聚焦单条、进度条** 四种形态（例如“今日日程完成进度”“某项目未读文档数”）；\n- 支持节点间事件联动（点击/悬停/定时触发切换分页、控制计时器或改文字），还能把拼好的组合**存为组件**到 `.mochi/desktop-components.json`，随时复用或导出 JSON 分享给他人。",
+    "answerEn": "Yes! Desktop Cards feature a **Studio interactive canvas** and a reusable **UGC component library**:\n\n- Combine text, digital/analog clocks, date, buttons, shortcuts, timers, mini AI chat, and live **Data widgets**;\n- Data widgets bind to schedule, inbox, documents, bases, or canvases in **list**, **count**, **spotlight**, or **progress bar** display modes;\n- Wire up interactive events between nodes and save finished designs into `.mochi/desktop-components.json` for reuse or JSON export."
+  },
+  {
+    "id": "quick-capture",
+    "questionZh": "灵感一闪而过时，怎么全局一键记录到收件箱？",
+    "questionEn": "How do I quickly capture a thought globally into my inbox from any window?",
+    "answerZh": "Inkcove提供了全局 **快速捕获浮窗** 与 **收件箱/小记** 机制：\n\n1. 在 Windows 任意软件界面按下 **`Ctrl + Shift + Space`**（可在「设置 → 快捷键」调整），立刻弹出轻量捕获浮窗；\n2. 随手记录灵感、待办或粘贴片段，直接存入 **收件箱 / 小记**，也可以一键直接发给 AI 处理；\n3. 之后再在空闲时到「收件箱」里批量整理，把条目归档成正式文档、转成日程任务或交由 AI 归类。",
+    "answerEn": "Use Inkcove's global **Quick Capture** popup with the **Inbox / Quick Notes** workflow:\n\n1. Press **`Ctrl + Shift + Space`** from anywhere in Windows (customizable in Settings → Shortcuts) to summon the floating capture bar;\n2. Jot down an idea, task, or snippet straight into your **Inbox**, or send it directly to AI;\n3. Later, triage your Inbox in batches—archive entries into notes, convert them to tasks, or let the Agent organize them."
+  },
+  {
+    "id": "interactive-widgets",
+    "questionZh": "能让 AI 在对话或笔记里直接跑可拖滑块的图表和算法动画吗？",
+    "questionEn": "Can Inkcove render interactive slider simulators, charts, and algorithm animations inline?",
+    "answerZh": "- **图表与参数模拟**：在 AI 回复或 `.mc` 文档中使用 `mochi-widget` 显示指标卡片、滑块和实时曲线，或用 `mochi-chart` 显示折线、面积、柱状、排行和环形图，并在悬停时查看数值。\n- **算法动画与模拟**：使用 `html` / `mochi-interactive` 围栏块展示 DFS、排序、最短路径或物理模拟。点击回复卡片或 `.mc` 正文中的演示即可运行；也可保存为带 `<meta name=\"mochi-interactive\" content=\"1\">` 的离线 `.html` 文件，在标签页打开。\n- **关闭对话中的演示**：在 AI 输入框左下角的齿轮菜单中关闭「回复中的互动内容」。",
+    "answerEn": "- **Charts and parameter simulations**: Use `mochi-widget` for metric cards, sliders, and live curves, or `mochi-chart` for line, area, bar, ranking, and donut charts with values shown on hover. Both work in AI replies and `.mc` notes.\n- **Algorithm animations and simulations**: Use `html` / `mochi-interactive` blocks for step-by-step algorithms or physics demos. Click a demo in a reply or `.mc` note to run it, or save an offline `.html` file containing `<meta name=\"mochi-interactive\" content=\"1\">` and open it in a tab.\n- **Turn off interactive replies**: Use the gear menu at the bottom-left of the AI composer."
+  },
+  {
+    "id": "exam-interactive",
+    "questionZh": "怎么把学习笔记一键变成能直接作答和自动判分的 .exam 交互试卷？",
+    "questionEn": "How do I turn my study notes into an interactive auto-graded .exam quiz?",
+    "answerZh": "`.exam` 是Inkcove内置的交互试卷格式（Markdown + `:::exam ... :::` JSON 块）：\n\n- **支持题型**：单选、多选、判断（提交后自动按百分制判分并展开解析），以及简答（附评分要点支持自评），题干和解析全面支持 Markdown 与 KaTeX 数学公式；\n- **作答与记录**：在Inkcove专用试卷视图中直接答题、提交、写单题/整卷备注，并保留历次历史成绩；\n- **怎么生成**：配置 AI 后打开一篇学习笔记，直接说「根据当前文档出 8 道题，生成 `.exam` 试卷挂到这篇笔记下」，Agent 会遵循「出题规范」自动做成子文档挂载在母本下方，不污染原笔记。",
+    "answerEn": "`.exam` is Inkcove's built-in interactive quiz format (Markdown + a `:::exam ... :::` JSON block):\n\n- **Question types**: Single choice, multiple choice, true/false (auto-graded with explanations), and short answer (self-graded with rubric)—all supporting Markdown and KaTeX math;\n- **Interactive viewer**: Answer questions, submit for scoring, add per-question notes, and track attempt history right inside Inkcove;\n- **How to create**: With AI configured, open a study note and ask the Agent to generate an `.exam` sub-document mounted under that note without altering the original text."
+  },
+  {
+    "id": "pomodoro-focus",
+    "questionZh": "内置番茄钟在哪，能不能直接让 AI 帮我开始计时和看记录？",
+    "questionEn": "Where is the built-in Pomodoro timer, and can AI start or track it for me?",
+    "answerZh": "Inkcove内置了常驻 **番茄钟**（默认 25 分钟专注时段并自动记录专注历史）：\n\n- 可在工作台入口、命令面板（`Ctrl+Shift+P`）或添加到 **桌面卡片** 上随时看到倒计时并进行开始、暂停、继续、重置操作；\n- 配置 AI 后，你可以直接说“帮我开启一个番茄钟”或“看看我最近的番茄钟记录”，Agent 会加载「学习与专注」Skill 调用 `pomodoro_manage` 直接控制同一份计时状态。",
+    "answerEn": "Inkcove ships with a built-in **Pomodoro timer** (25-minute default focus sessions with saved history):\n\n- Launch it from the workbench controls, Command Palette (`Ctrl+Shift+P`), or pin it right onto a **Desktop Card**;\n- With AI configured, ask the Agent to start, pause, reset, or summarize your Pomodoro history via `pomodoro_manage`."
+  },
+  {
+    "id": "image-ocr-search",
+    "questionZh": "笔记里的截图或扫描版 PDF，里面的字也能被全库搜索并框选定位吗？",
+    "questionEn": "Can Inkcove search text inside embedded screenshots and scanned PDFs and highlight matches?",
+    "answerZh": "可以。全局搜索支持笔记中的本地图片和扫描版 PDF。OCR 完成后，搜索图片里的字词，点击结果会跳到对应图片或 PDF 页面，高亮显示估算的文字区域。",
+    "answerEn": "Yes. Global search includes text recognized by OCR in local images embedded in notes and in scanned PDFs. Open a match to jump to the image or PDF page and highlight the estimated text area."
+  },
+  {
+    "id": "structured-search",
+    "questionZh": "全局搜索除了搜关键词，还能按标签、属性、任务或同一段落组合查吗？",
+    "questionEn": "Can global search filter by tags, frontmatter properties, tasks, or same-paragraph matches?",
+    "answerZh": "可以！按 **`Ctrl + Shift + F`** 打开全局搜索，支持完整的结构化组合查询语法（AI 的 `content_search` 也共用同一引擎）：\n\n- `file:关键词` / `path:目录`：限定文件名、标题或路径；\n- `tag:课程`：匹配标签及其子标签（如 `课程/数学`）；\n- `[状态:待复习]`、`[进度>=50]`、`[状态!=完成]`、`[主题~=数学]`：按 YAML Frontmatter 属性过滤比较；\n- `task:词` / `task-todo:` / `task-done:`：筛选待办任务；\n- `line:(矩阵 特征值)` / `paragraph:(矩阵 特征向量)`：要求在同一行或同一段落同时命中；\n- 支持 `AND`、`OR`、`-` 排除、括号嵌套与双引号短语；在搜索面板按 **`Ctrl + S`** 还能把常用条件保存下来随时一键重跑。",
+    "answerEn": "Yes! Press **`Ctrl + Shift + F`** to use structured query syntax (shared with the Agent's `content_search` tool):\n\n- `file:name` / `path:folder`: Match filename, title, or relative path;\n- `tag:course`: Match a tag and nested sub-tags;\n- `[status:review]`, `[progress>=50]`, `[status!=done]`, `[topic~=math]`: Filter by YAML frontmatter properties;\n- `task:word`, `task-todo:`, `task-done:`: Find open or completed tasks;\n- `line:(a b)` / `paragraph:(a b)`: Require terms on the same line or paragraph;\n- Combine with `AND`, `OR`, `-` exclusion, parentheses, and quotes—then press **`Ctrl + S`** in the search panel to save frequent queries."
+  },
+  {
+    "id": "time-machine",
+    "questionZh": "误删了内容或 AI 改错了怎么办？四合一时光机能救回哪些版本？",
+    "questionEn": "What if I delete something or AI makes a bad edit? What can the 4-in-1 Time Machine recover?",
+    "answerZh": "打开「四合一时光机」，选择记录查看差异或恢复其中保存的版本。记录来自四类来源：\n\n1. **恢复快照**：后台留存的本地文档恢复点。\n2. **Git 历史**：保存在 `.mochi/git/` 中的提交，可区分自动保存、手动保存和 AI 修改等记录。\n3. **AI 修改前备份**：AI 修改已有文档前留存的原稿。\n4. **同步冲突与回收站**：同步冲突副本，以及同步替换或删除前移入回收站的文件。同步回收站保留 30 天。",
+    "answerEn": "Open the 4-in-1 Time Machine and select a record to compare changes or restore its saved version. Records come from four sources:\n\n1. **Recovery snapshots**: Local document recovery points saved in the background.\n2. **Git history**: Commits stored in `.mochi/git/`, including automatic saves, manual saves, and AI edits.\n3. **Pre-AI backups**: Copies saved before AI edits an existing document.\n4. **Sync conflicts and trash**: Conflict copies and files moved to trash before a sync replacement or deletion. Sync trash is retained for 30 days."
+  },
+  {
+    "id": "workflows-dag",
+    "questionZh": "全局自动化工作流可以怎么用，支持定时自动跑吗？",
+    "questionEn": "How do global automation workflows work, and can they run on a schedule?",
+    "answerZh": "Inkcove内置独立的 **全局可视化工作流引擎（`mochi.workflow` v1）**，与多维表格内部自动化互不冲突：\n\n- **节点连线编排**：通过 DAG 画布串联触发器、变量引用、AI 处理、工作区文件操作与脚本节点，支持文件夹分组管理、校验（Validate）与 JSON 导入导出；\n- **手动与定时运行**：可以手动启动，也可以按设定时间排队。主程序或独立的 `inkcove-workflow worker` 负责执行。每个工作流可查看最近 50 次运行记录，其中包含各节点的输入、输出和耗时。\n- **AI 帮你写工作流**：配置 AI 后，只需描述你想自动化的流程（如“每天定时汇总收件箱生成简报”），Agent 会调用 `workflow_*` 工具帮你设计、校验并保存。",
+    "answerEn": "Inkcove includes a global visual **DAG Workflow Engine (`mochi.workflow` v1)** alongside table automations:\n\n- **Visual node graphs**: Chain triggers, variables, AI steps, workspace operations, and scripts with validation, folders, and JSON import/export;\n- **Manual and scheduled runs**: Start a workflow yourself or schedule it. The app or `inkcove-workflow worker` runs it. Each workflow’s history shows its last 50 runs, with details for each step.\n- **AI authoring**: With AI configured, describe the automation you want and the Agent can design, validate, and save it via `workflow_*` tools."
+  },
+  {
+    "id": "builtin-python-scripts",
+    "questionZh": "电脑没装 Python，Inkcove也能跑脚本做文档批处理吗？",
+    "questionEn": "Can Inkcove run batch-processing scripts on a PC without Python?",
+    "answerZh": "可以。默认安装包通过系统 PATH 使用 python 或 python3，定制安装包可选附带 Python。Agent 会先调用 `script_environment`；没有 Python 时，它会将脚本改写为可用的 PowerShell 或 CMD。工作流中的 Python 步骤也需要可用的 Python。\n\n- 适合批量清洗 Markdown 格式、批量改 Frontmatter、统计词频/数据、整理附件、格式转换等重复任务；\n- **安全机制**：需要在「设置 → AI」开启「执行命令」权限；受控模式下，Agent 生成脚本后会以审批卡片展示给你确认，批准后才真正执行并把结果写回当前对话。",
+    "answerEn": "Yes. The default installer uses python or python3 from the system PATH. Custom builds can bundle Python. The Agent checks `script_environment` first and rewrites the script for PowerShell or CMD when Python is unavailable. Python workflow steps also require an available Python runtime.\n\n- Ideal for bulk Markdown cleanup, batch frontmatter edits, data stats, attachment organizing, or format conversions;\n- **Safety guardrails**: Requires the **Execute Command** permission in Settings → AI; in approval mode, every script shows a review proposal before running."
+  },
+  {
+    "id": "quickjs-plugins",
+    "questionZh": "怎么创建和测试插件？AI 能帮我生成项目骨架吗？",
+    "questionEn": "Does Inkcove support custom plugins, and can the Agent scaffold and test one for me?",
+    "answerZh": "支持！Inkcove内置隔离的 **QuickJS 插件运行时**（`manifestVersion: 3` JavaScript 代码插件，并兼容 v2 声明式插件）：\n\n- 插件可扩展命令、快捷键、生命周期事件与拦截钩子（如消息发送前改写）、导航/侧栏交互视图、状态栏、持久化配置，甚至向 Agent 注册新的插件工具（`plugin__<id>__<tool>`）和 Skills；\n- 插件安装在当前工作区的 `.mochi/plugins/<id>`，在「设置 → 插件」即可启用、调试与管理；\n- **AI 一条龙开发**：配置 AI 后直接提出需求，Agent 加载「插件创作」Skill 后，会自动调用 `plugins_manage` 完成查 API（`guide`）→ 建工程（`scaffold`）→ 校验测试（`validate`/`test`）→ 安装调试（`install`/`develop`/`logs`）。",
+    "answerEn": "Yes! Inkcove runs third-party JavaScript plugins (`manifestVersion: 3`, plus v2 compatibility) in an isolated **QuickJS host**:\n\n- Plugins can register commands, shortcuts, lifecycle hooks, sidebar/nav views, status bar items, persistent storage, and custom Agent tools (`plugin__<id>__<tool>`);\n- Installed per-workspace in `.mochi/plugins/<id>` and managed in **Settings → Plugins**;\n- **AI-assisted authoring**: With AI configured, ask the Agent to build a plugin—it can query the local API (`guide`), scaffold, validate, test, install, and debug it via `plugins_manage`."
+  },
+  {
+    "id": "community-marketplace",
+    "questionZh": "官方社区市场里有什么，怎么一键安装模板、工作流或插件？",
+    "questionEn": "What is in the official Community Marketplace and how do I install packages?",
+    "answerZh": "点击主界面右上角桌面控制旁的 **市场图标** 即可进入Inkcove官方社区市场：\n\n- 按 **文档、多维表格、画布、自动化工作流、模板、Agent、知识库、插件** 分类浏览，每个资源包独立打包为 ZIP，无需克隆整个仓库；\n- 在详情页可直接下载安装，也能一键复制 PowerShell 安装命令；\n- 安装包附带命令行工具 `inkcove-community.exe`（如 `install plugin ...`、`install workflow ...`、`install template ...`），配置 AI 后也可以让 Agent 调用 `marketplace_manage` 帮你浏览和安装。",
+    "answerEn": "Click the **Marketplace** icon next to the top-right desktop controls to browse official and community packages:\n\n- Browse by category—documents, multidimensional bases, canvases, workflows, templates, Agents, knowledge bases, and plugins—each packaged as a standalone ZIP;\n- Download directly in-app or copy a ready-to-run PowerShell command using the bundled `inkcove-community.exe` CLI;\n- With AI configured, the Agent can also list, refresh, and install packages via `marketplace_manage`."
+  },
+  {
+    "id": "external-cli-and-ide-logs",
+    "questionZh": "不用额外买 API，能接本机 Codex / Claude Code / Grok，或查看 Cursor 等 IDE 的会话日志吗？",
+    "questionEn": "Can I use local Codex / Claude Code / Grok CLIs or browse IDE chat logs like Cursor?",
+    "answerZh": "这两项功能分开使用：\n\n1. **连接本机 CLI**：安装并登录 Codex、Claude Code 或 Grok CLI，再到「设置 → AI」选择对应的 CLI 后端。对话使用该 CLI 的登录状态；墨池提供的工作区工具按当前权限设置执行。\n2. **查看外部会话**：打开「Inkcove AI」页面，切换到 Codex、Claude Code、Cursor、Antigravity、Grok Build、ZCode、DeepSeek Harness、Kimi Code 或 WorkBuddy。首次访问对应日志时，按提示授权只读访问。外部会话的解析结果在内存中展示。",
+    "answerEn": "1. **Connect a local CLI**: Install and sign in to Codex, Claude Code, or Grok. Select it in **Settings → AI**. Inkcove uses the CLI’s sign-in and applies the workspace tool permissions you’ve set.\n2. **View external chat logs**: Open **Inkcove AI** and select Codex, Claude Code, Cursor, Antigravity, Grok Build, ZCode, DeepSeek Harness, Kimi Code, or WorkBuddy. Grant read-only access when prompted. The viewer displays the logs in memory."
+  },
+  {
+    "id": "mcp-server-and-clipper",
+    "questionZh": "怎么让外部 Claude/Cursor 安全读写Inkcove，以及用浏览器扩展一键保存网页？",
+    "questionEn": "How do external tools like Claude/Cursor safely access Inkcove via MCP, and how does the browser extension work?",
+    "answerZh": "Inkcove提供了两条安全的本地桥接通道：\n\n1. **Inkcove MCP Server（`inkcove-mcp`）**：Windows 安装包附带 `inkcove-mcp.exe`，使用 JSON-RPC 2.0 over stdio。配置文件的写入要求此程序已安装，支持 Claude Code、Cursor 和 Codex CLI 检索工作区和提交修改；所有外部写入与局部补丁统一遵守文件夹权限并进入 **收件箱审批队列（`.mochi/ai-agent/inbox.json`）**，不会静默改乱你的笔记；\n2. **墨池浏览器扩展（Browser Extension）**：通过本地 Native Messaging 宿主（`inkcove-clipper-host`，不监听网络端口、带版本与 SHA-256 校验），在浏览器里一键把网页正文、来源信息和图片保存进Inkcove工作区。",
+    "answerEn": "Inkcove provides two secure local bridges:\n\n1. **Inkcove MCP Server (`inkcove-mcp`)**: The Windows packages include `inkcove-mcp.exe` for JSON-RPC 2.0 over stdio. One-click setup requires the executable and configures Claude Code, Cursor, and Codex CLI to query the workspace and propose edits; all writes respect folder permissions and route through your **Inbox approval queue** (`.mochi/ai-agent/inbox.json`);\n2. **Browser Extension**: Uses a local Native Messaging host (`inkcove-clipper-host`, zero open network ports, version & SHA-256 verified) to save web pages, metadata, and images straight into your workspace."
+  },
+  {
+    "id": "cloud-sync-and-customization",
+    "questionZh": "多设备怎么端到端加密同步，界面外观又能自定义到什么程度？",
+    "questionEn": "How does end-to-end encrypted sync work, and how deeply can I customize the UI?",
+    "answerZh": "- **加密同步**：在 Windows 版的「设置 → 云同步」中填写自托管服务器地址和注册令牌，按提示保存恢复密钥。文档内容、文件名和目录结构在设备上加密后上传；同步冲突版本可在四合一时光机中查看。\n- **外观设置**：进入「设置 → 自定义设置」，调整明暗主题、字体字号、背景图、区域间距、菜单、滚动条、标签栏、AI 气泡与卡片圆角、首页卡片、日程时间轴、画布网格和代码高亮配色。可搜索设置项，也可逐项还原默认值。",
+    "answerEn": "- **Encrypted sync**: In the Windows app, open **Settings → Cloud Sync**, enter your self-hosted server address and enrollment token, and save the recovery key when prompted. Document contents, filenames, and folder structure are encrypted on your device before upload. Sync conflict versions can be viewed in Time Machine.\n- **Appearance**: Open **Settings → Customization** to adjust light and dark themes, fonts and sizes, background images, spacing, menus, scrollbars, tabs, AI bubble and card corners, Home cards, the agenda timeline, the canvas grid, and syntax highlight colors. Search for a setting or reset individual values to their defaults."
+  },
+  {
+    "id": "mapped-folders",
+    "questionZh": "能不能不复制文件，直接把电脑里的项目目录挂载进知识库？",
+    "questionEn": "Can I mount an existing local project folder into a library without copying files?",
+    "answerZh": "在知识库中添加“外部映射文件夹”，选择本机目录。墨池保存来源路径、显示名称和文件筛选规则，文件仍在原目录中。目录树在展开时读取下一层。AI 访问映射目录时同样受工具权限和文件夹权限限制。筛选规则支持 `*`、`**`、`?` 和用 `!` 重新包含文件。",
+    "answerEn": "Yes—every knowledge library can mount external **Mapped Folders**:\n\n- Only the source path, display name, and `.gitignore`-style include/exclude rules (`*`, `**`, `?`, `!`) are stored—**external files are never copied**;\n- Directory entries are scanned lazily level by level without reading file bodies upfront;\n- AI access to mapped folders still strictly obeys action permissions and folder-level rules."
+  },
+  {
+    "id": "workspace-transfer",
+    "questionZh": "换电脑或重装系统时，怎么一键打包迁移整个工作区？",
+    "questionEn": "How do I back up or migrate my entire workspace to a new PC?",
+    "answerZh": "可复制工作区目录，也可导出压缩包后在新电脑导入。\n\n1. **复制或 Git 备份**：工作区内的笔记、多维表格、画布、导图、日程（`agenda/`）、`Agent配置/` 和本地历史可随目录复制。使用 Git 时，备份范围以已纳入版本管理的文件为准。\n2. **压缩包迁移**：使用工作区导入导出功能（也可调用 `workspace_transfer`），导出后先检查内容，再导入到新目录。导出包跳过 `.git` 和 `.mochi/git`；需要这些历史时另行复制。\n3. **映射文件夹**：外部目录内容需单独迁移，再重新挂载。\n\n应用设置保存在工作区外。Windows 独立版默认使用 `%APPDATA%/mochi/settings.json`；API 密钥等敏感字段使用当前用户的 DPAPI 加密，换电脑后需重新配置密钥。",
+    "answerEn": "Copy the workspace folder, or export an archive and import it on the new computer.\n\n1. **Copy or Git backup**: Notes, bases, canvases, mind maps, schedules (`agenda/`), `Agent配置/`, and history stored inside the workspace can be copied with the folder. Git backs up the files you have added to version control.\n2. **Archive transfer**: Use workspace export/import, or `workspace_transfer`. Inspect the archive, then import it into a new directory. Archives omit `.git` and `.mochi/git`; copy these separately if you need their history.\n3. **Mapped folders**: Move external folder contents separately, then mount them again.\n\nApp settings are stored outside the workspace. The Windows standalone app uses `%APPDATA%/mochi/settings.json` by default. Sensitive fields such as API keys use the current Windows user's DPAPI; configure keys again on the new computer."
+  },
+  {
+    "id": "edit-modes",
+    "questionZh": "所见即所得、块源码和整篇源码模式有什么区别，怎么切换？",
+    "questionEn": "What is the difference between WYSIWYG, Block Source, and Full Source editing modes?",
+    "answerZh": "Inkcove为 `.mc` / `.md` 文档提供三种可随时切换的编辑模式，适应不同写作习惯：\n\n- **所见即所得（WYSIWYG）**：直接呈现最终排版效果，代码块、表格、图片和数学公式外侧有独立光标停靠点，适合日常阅读与流畅写作；\n- **块源码模式（当前行/块显示源码）**：光标落到哪一块就展开该块的 Markdown 源码，其余部分保持渲染，兼顾精准控语法与视觉整洁；\n- **整篇源码模式**：直接编辑完整纯文本 Markdown，适合连续写长文、批量替换或检查格式。\n\n可在编辑器工具栏或「设置 → 编辑器布局」中自由切换。",
+    "answerEn": "Inkcove offers three editing modes for `.mc` and `.md` notes:\n\n- **WYSIWYG**: Renders rich typography directly with clean cursor stops around code blocks, tables, images, and formulas;\n- **Block / Live-Line Source**: Reveals Markdown source only for the active block/line while keeping the rest rendered;\n- **Full Source**: Shows the raw Markdown text for bulk edits or fine structural control.\n\nSwitch anytime from the editor toolbar or **Settings → Editor Layout**."
+  },
+  {
+    "id": "mindmap-mm",
+    "questionZh": "Inkcove支持打开和编辑 FreeMind / Freeplane 的 .mm 思维导图吗？",
+    "questionEn": "Can Inkcove open and edit FreeMind / Freeplane .mm mind map files?",
+    "answerZh": "支持！Inkcove有两种思维导图体验：\n\n1. **独立 `.mm` 文件**：原生读写标准 FreeMind / Freeplane XML 格式的 `.mm` 思维导图，并且完整保留外部工具写入的扩展 XML 节点，不会损坏兼容文件；\n2. **普通笔记切导图视图**：任意 `.md` / `.mc` 文档点击顶栏右侧 `⋯` →「思维导图」，即可直接把文章标题和列表当思维导图编辑，切回文稿即同步更新。",
+    "answerEn": "Yes! Inkcove supports two mind-mapping workflows:\n\n1. **Native `.mm` files**: Reads and edits standard FreeMind / Freeplane XML mind maps while preserving extended XML attributes;\n2. **Markdown Doc Lens**: Click `⋯` → **Mind Map** on any `.md` / `.mc` note to edit headings and lists visually as a two-way synced mind map."
+  },
+  {
+    "id": "subdocuments",
+    "questionZh": "怎么把练习题、摘要或译文挂到主笔记下面，又不弄乱正文？",
+    "questionEn": "How do I attach quizzes, summaries, or translations under a note without cluttering it?",
+    "answerZh": "可以使用Inkcove的 **子文档（Sub-documents）** 机制：\n\n- 任何一篇主笔记都可以挂载多篇子文档，目录树里会缩进显示在母本下方，磁盘上存放在隐藏的 `.文件名.sub` 伴生目录中；\n- 非常适合把由母本衍生出的 **`.exam` 练习试卷、长文摘要、双语译文、批注草稿** 统一收纳在原笔记名下，不污染原稿；\n- 右键目录树文档即可新建子文档；配置 AI 后也可以直接说“给当前笔记生成一份摘要/试卷挂成子文档”，Agent 会通过 `subdocument_create` 自动挂载。",
+    "answerEn": "Use Inkcove's **Sub-documents**:\n\n- Any note can host child documents nested directly beneath it in the file tree (stored cleanly in a hidden `.filename.sub` companion folder);\n- Great for attaching `.exam` quizzes, summaries, translations, or drafts derived from a source note without cluttering the original text;\n- Create them from the file tree context menu, or ask the Agent to mount one via `subdocument_create`."
+  },
+  {
+    "id": "pdf-annotations",
+    "questionZh": "看 PDF 时做的批注会改坏原文件吗？怎么和笔记、画布串起来？",
+    "questionEn": "Do PDF highlights modify the original PDF, and how can I link them into notes or canvases?",
+    "answerZh": "高亮、下划线和批注保存在 PDF 旁的 `.annotations/<文件名>.annotations.json`，保留原 PDF 文件。\n\n每条批注都有对象链接，可以在笔记中引用，也可以将其作为引用卡片加入 `.mcanvas` 画布。打开链接会跳到原 PDF 的对应页。",
+    "answerEn": "Highlights, underlines, and notes are saved beside the PDF in `.annotations/<filename>.annotations.json`. The PDF itself stays unchanged.\n\nEach annotation has an object link. Reference it from a note or add it to a `.mcanvas` as a linked card to reopen the original page."
+  },
+  {
+    "id": "doc-drag-drop",
+    "questionZh": "把另一篇笔记拖进编辑器，可以有哪些用法？",
+    "questionEn": "What happens when I drag another note or external file into Inkcove?",
+    "answerZh": "拖放结果取决于拖入的内容和放下的位置。\n\n- **把知识库笔记拖入编辑器正文**：会弹出选项让你选择 **「插入正文内容」**（自动按来源解析相对图片路径且不带隐藏元数据）、**「插入文档链接」** 或 **「导入文件」**；\n- **从资源管理器、微信、QQ 拖入外部文件/文件夹**：拖到目录树特定文件夹会直接落入该目录；拖到窗口空白区或首页时，会弹出目录树选择器让你确认保存位置后再导入。",
+    "answerEn": "Inkcove adapts drag-and-drop based on what you drop and where:\n\n- **Drag a workspace note into the editor**: Choose between **Insert Content** (resolving relative asset paths cleanly), **Insert Document Link**, or **Import File**;\n- **Drag external files/folders from Explorer or chat apps**: Dropping on a folder tree node imports directly there; dropping on empty space opens a destination folder picker first."
+  },
+  {
+    "id": "math-and-tables",
+    "questionZh": "写公式和复杂表格有什么隐藏技巧？",
+    "questionEn": "Are there hidden tips for writing math formulas and complex tables?",
+    "answerZh": "编辑器对学术公式和复杂表格做了原生优化：\n\n- **数学公式（KaTeX）**：段落中输入 `$...$` 自动作为行内公式，空行中输入 `$$...$$` 或 `\\[...\\]` 作为块级公式；点击渲染后的公式可原地编辑内部 TeX，提交时自动保留你原来的定界符；\n- **Markdown 与 HTML 表格共存**：原生编辑器同时支持 Markdown 表格和带合并/格式标签的 HTML 表格，两者共用单元格命中与编辑路径——修改 HTML 单元格文字时会保留原有的 HTML 标签和结构，复制粘贴不破坏原标签；\n- **代码块**：输入三个反引号（甚至中文输入法下的 `···`）后按 Enter 自动变代码块，右上角语言选择器支持键盘搜索，标题栏可直接行内编辑标题。",
+    "answerEn": "Inkcove's native editor has several helpful upgrades for math and tables:\n\n- **KaTeX Math**: Inline `$...$` and display `$$...$$` / `\\[...\\]` render natively; click any formula to edit raw TeX in place while preserving your original delimiters;\n- **Markdown + HTML Tables**: Both share the same native cell-editing path—editing text inside HTML table cells preserves formatting tags without rewriting the markup;\n- **Code Blocks**: Typing triple backticks (or Chinese `···`) + Enter creates a code block with searchable language selection and inline title editing."
+  },
+  {
+    "id": "doc-comments-and-stream",
+    "questionZh": "能给文档局部加评论，或者让 AI 分段局部改稿不覆盖全文吗？",
+    "questionEn": "Can I add inline comments to a note, or have AI edit specific sections without overwriting the whole file?",
+    "answerZh": "- **侧边评论**：选中文本后可添加评论、回复、标记解决或重开；评论和定位信息保存在单独文件中。\n- **局部修改**：将选区或指定段落发给 AI，查看修改差异。手动模式下批准后应用，自动模式按当前设置应用。\n- **分段流式编辑**：开启 `ai.streamingEdits.enabled` 后，可按区块预览修改，再一次提交；提交后可用 `Ctrl+Z` 撤销。",
+    "answerEn": "- **Sidecar comments**: Select text to add comments, replies, or resolved states. Comments and their anchors are stored separately from the Markdown text.\n- **Targeted AI edits**: Send a selection or specified paragraphs to the AI and view the diff. In manual mode, approve the changes to apply them; automatic mode follows your current settings.\n- **Streaming section edits**: Enable `ai.streamingEdits.enabled` to preview edits by section and commit them as one change. Use `Ctrl+Z` to undo the commit."
+  },
+  {
+    "id": "mcb-views",
+    "questionZh": "多维表格 .mcb 怎么同时用表格和看板管理任务与资料？",
+    "questionEn": "How do .mcb multidimensional bases let me manage tasks and info in both Table and Kanban views?",
+    "answerZh": "多维表格（`.mcb`）专门用来沉淀结构化信息（课程进度、书单、项目任务、资料库）：\n\n- **多视图共享同一份数据**：可以在同一个表上同时建 **表格视图**（逐行高效录入）和 **看板视图**（按单选状态或标签分列拖拽推进），切换视图不会复制记录；\n- **丰富字段与快捷操作**：支持文本、数字、进度条（可拖动调整）、复选框、单选/多选彩标、日期、时间点/时间段、链接和跨对象引用；右键单元格可快速插行/插列、建表格专属临时草稿文档，或直接把这一行发送给 AI 分析；\n- 支持多条件筛选、排序、分组与全文搜索。",
+    "answerEn": "Multidimensional Bases (`.mcb`) organize structured items like projects, courses, books, or reading queues:\n\n- **Multiple views, one dataset**: Add both **Table** views (fast row editing) and **Kanban** views (grouped by single-select status/tags) over the exact same records without duplication;\n- **Rich fields & quick actions**: Text, number, draggable progress bars, checkboxes, colored tags, dates/times/ranges, URLs, and object references; right-click any cell to add rows/fields, create a table scratch note, or send row context straight to AI."
+  },
+  {
+    "id": "base-automation",
+    "questionZh": "多维表格里能配触发器自动改状态或跑动作吗？",
+    "questionEn": "Can .mcb tables run automated triggers and actions when records change?",
+    "answerZh": "可以！Rust 原生版内置了 **多维表格视图自动化**：\n\n1. 打开任意 `.mcb` 多维表格，点击视图工具栏中的 **「自动化」**；\n2. 可配置 **触发器 → 过滤条件 → 多步动作**，支持先试跑预览效果、保存草稿、随时启停并查看详细运行日志；\n3. 规则随 `.mcb` 文件一起保存，持续授权只留在本机，打开工作区后即使关闭表格标签也会在后台正常触发；配置 AI 后也可让 Agent 用 `base_automation_*` 工具帮你写规则和试跑。",
+    "answerEn": "Yes! Native Inkcove includes **Base View Automations**:\n\n1. Open any `.mcb` file and click **Automations** in the view toolbar;\n2. Configure **Triggers → Conditions → Multi-step Actions**, dry-run to preview, toggle on/off, and inspect execution logs;\n3. Rules live inside the `.mcb` file and run whenever the workspace is open (even if the table tab is closed); with AI configured, the Agent can draft and test rules via `base_automation_*` tools."
+  },
+  {
+    "id": "base-object-refs",
+    "questionZh": "怎么在多维表格里直接关联笔记、日程或另一条表格记录？",
+    "questionEn": "How do I link notes, schedule items, or other table rows inside a multidimensional base?",
+    "answerZh": "多维表格提供了专门的 **`reference`（引用）** 字段类型：\n\n- 一个单元格里可以同时引用多篇工作区笔记、另一张多维表格里的具体记录/单元格，或者日程里的某个任务/项目；\n- 底层保存的是稳定的 **`inkcove://open`** 相对路径与稳定 ID 链接——**只建立跳转关系，不复制原内容**，笔记或记录改名、更新后点击依然直达最新内容；\n- 非常实用：比如“项目追踪表”的每一行，直接关联需求文档、评审画布和日程里程碑。",
+    "answerEn": "Add a **`reference`** field to your `.mcb` table:\n\n- Link any combination of notes, specific records/cells in other `.mcb` tables, or tasks/events/projects from your Agenda;\n- Stored as stable **`inkcove://open`** IDs and workspace-relative paths—**linking without duplicating data**, so updates to the source stay live;\n- Ideal for tying each row in a project tracker directly to its spec note, whiteboard canvas, and schedule milestones."
+  },
+  {
+    "id": "canvas-reference-cards",
+    "questionZh": "自由画布 .mcanvas 里的卡片是复制内容还是引用原对象？",
+    "questionEn": "Do cards on a .mcanvas whiteboard copy content or reference the original objects?",
+    "answerZh": "画布中的对象卡片保存源对象链接和卡片布局。\n\n- 可将 **文档、文档片段、多维表格记录、日程任务、PDF 批注** 加入画布。\n- 对象卡片保存 `inkcove://` 链接、位置和大小；画布也可包含文字、笔迹和连线。双击卡片打开源对象。\n- 空格拖动或滚轮平移，`Ctrl + 滚轮` 缩放，点击「适配」查看全图，双击空白处写字，也可使用画笔和箭头。",
+    "answerEn": "Object cards on `.mcanvas` store links to their source objects and their card layout.\n\n- Add notes, note excerpts, table records, schedule tasks, or PDF annotations to the canvas.\n- Cards store an `inkcove://` source link, position, and size. The canvas can also contain text, strokes, and connectors. Double-click a card to open its source object.\n- Pan with Space+drag or the wheel, zoom with `Ctrl+wheel`, click Fit to view the canvas, or double-click blank space to write. Use the pen and arrows to draw and connect items."
+  },
+  {
+    "id": "canvas-ai-drawing",
+    "questionZh": "能让 AI 直接在我的 .mcanvas 白板画布上画示意图或整理卡片吗？",
+    "questionEn": "Can the Agent draw diagrams or organize cards directly on my .mcanvas whiteboard?",
+    "answerZh": "可以！Inkcove原生版已经为 Agent 配备了完整的 **画布读写与绘图工具集**：\n\n- **画示意图与写字（`canvas_draw`）**：Agent 会先调用 `canvas_get` 读取当前视口和已有内容避开遮挡，再用平滑贝塞尔曲线、椭圆和可编辑中文文字直接在画布上绘制示意图（整批绘制支持一次 `Ctrl+Z` 撤销）；\n- **批量加卡片与排版（`canvas_add_cards` / `canvas_move_card` / `canvas_manage`）**：把搜索到的相关笔记、表格记录、日程任务一键摆上画布并整齐排布。\n\n配置 AI 后打开任意 `.mcanvas` 画布，直接说出你想画的结构图或要汇集的资料即可。",
+    "answerEn": "Yes! Native Inkcove gives the Agent full canvas reading, layout, and vector drawing tools:\n\n- **Draw diagrams & labels (`canvas_draw`)**: The Agent inspects existing items with `canvas_get` to avoid overlap, then draws smooth curves, ellipses, and editable text (undoable in a single `Ctrl+Z`);\n- **Add & arrange cards (`canvas_add_cards`, `canvas_move_card`, `canvas_manage`)**: Gather relevant notes, table rows, or tasks onto your canvas and lay them out neatly."
+  },
+  {
+    "id": "agenda-hierarchy",
+    "questionZh": "愿景、目标、任务、时间块和日常作息在日程里是怎么分工的？",
+    "questionEn": "How are Wishes, Goals, Tasks, Time Blocks, and Daily Life routines structured in Agenda?",
+    "answerZh": "按 **`Ctrl + Alt + S`** 打开「日程待办」，它把 **“做什么（事项）”** 和 **“什么时候做（日程）”** 清晰分成两条并列线：\n\n- **事项链（管理事情本身）**：`愿景（Wish）`（长期方向，可不设期限）→ `目标（Goal）`（有达成标准与目标日期）→ `任务（Task）`（可执行步骤，含逻辑起止与截止日期）；\n- **时间链（管理时间占用）**：`独立日程`、`任务时间块`（只引用任务、不复制，一个任务可排多段）、`重复安排` 与 `日常作息（daily_life）`；\n- **不替你做判断原则**：时间过去了不会自动算“已完成”，而是进入 **「待确认」** 由你显式确认；任务全完成也不自动判目标达成，所有结论由你掌控。",
+    "answerEn": "Press **`Ctrl + Alt + S`** to open **Agenda**, which cleanly separates **what to do** from **when to do it**:\n\n- **Items (what)**: `Wish` (long-term direction) → `Goal` (measurable outcome) → `Task` (actionable steps with logical start/due dates);\n- **Schedule (when)**: Standalone events, task **Time Blocks** (live references—one task can span multiple blocks), recurring routines, and **Daily Life** slots;\n- **Human-in-the-loop rule**: Passing time never auto-completes anything—unconfirmed past blocks move to **Pending Confirmation** so your completion stats stay honest."
+  },
+  {
+    "id": "agenda-daily-life",
+    "questionZh": "睡觉、休息、打游戏这种不需要打卡的事，怎么排进时间轴？",
+    "questionEn": "How do I put sleep, breaks, or gaming on my timeline without tracking completion?",
+    "answerZh": "可以使用日程里的 **日常作息（`daily_life`）** 类型：\n\n- 睡觉、午休、吃饭、放松、娱乐等固定或单次时段，标记为 **日常作息** 后，会在时间轴上正常显示并占用可用空档（AI 帮你自动排待办时会自动避开这些时间）；\n- 它**不绑定任务、不需要打卡确认、也不计入待办完成率**，而且睡眠结束时间天然支持跨午夜到次日；\n- 配置 AI 后，你也可以直接说“把每天 23:30 到次日 7:30 设为睡眠作息”，由 Agent 通过 `agenda_batch` 一次排好。",
+    "answerEn": "Use **Daily Life (`daily_life`)** entries or routines in Agenda:\n\n- Mark sleep, meals, breaks, or leisure as **Daily Life** so they appear on your timeline and block off free time (auto-planning will route tasks around them);\n- They **never require check-ins, never tie to tasks, and don't affect completion rates**—and sleep blocks support crossing midnight cleanly;\n- With AI configured, just ask the Agent to add your daily sleep/rest schedule via `agenda_batch`."
+  },
+  {
+    "id": "agenda-ai-report",
+    "questionZh": "怎么根据真实写过的文档和完成记录生成日报、周报或月报？",
+    "questionEn": "How can I generate accurate daily, weekly, or monthly reports from real writing and task logs?",
+    "answerZh": "- **数据来源**：`activity_range` 统计指定日期范围内有新建或保存记录的文档；仅打开阅读不计入写作统计。`agenda_report_context` 汇总完成、未完成、逾期、排期、项目和目标的当前状态。\n- **生成与保存报告**：配置 AI 后，可让助手生成今日日报、本周周报或本月复盘，再用 `agenda_report_create` 保存为 `.mc` 报告，并保留旧稿版本。\n- **关联日程**：确认后可将当天写出的笔记关联到对应任务、目标或项目。",
+    "answerEn": "- **Report data**: `activity_range` counts documents with recorded create or save events in the selected date range; opening a document for reading is not counted as writing. `agenda_report_context` summarizes completed, unfinished, overdue, and scheduled items, projects, and goals.\n- **Generate and save reports**: With AI configured, ask for a daily, weekly, or monthly review, then save it as a `.mc` report with `agenda_report_create`, keeping earlier versions.\n- **Link notes to the agenda**: After your confirmation, link notes written that day to their tasks, goals, or projects."
+  },
+  {
+    "id": "knowledge-graph-quick-open",
+    "questionZh": "知识图谱、反向链接和 Ctrl+P 别名跳转怎么搭配用？",
+    "questionEn": "How do Knowledge Graph, backlinks, and Ctrl+P alias jumping work together?",
+    "answerZh": "用快速打开按名称找笔记，用反向链接查看引用，用知识图谱浏览关系。\n\n- **快速打开（`Ctrl + P`）**：空搜索直接列出按实际访问顺序排好的最近文档；输入关键词同时匹配文件名、路径和笔记 YAML Frontmatter 里的 `alias` / `aliases` 别名；\n  - `Enter` 当前标签打开，`Ctrl + Enter` 保留当前标签打开，`Ctrl + Shift + Enter` 直接在右侧分屏打开；\n- **对象链接与反向链接**：用文档链接或 `inkcove://` 链接把笔记、表格记录、日程和 PDF 批注串在一起，右侧面板随时查看当前文档的反向链接；\n- **知识图谱**：在首页仪表盘或图谱视图中俯瞰整个工作区的关联脉络，快速发现孤立笔记与核心枢纽主题。",
+    "answerEn": "Use Quick Open to find a note, backlinks to see what references it, and the graph to browse connections.\n\n- **Quick Open (`Ctrl + P`)**: Shows recently visited files when the search is empty; matches filenames, paths, and YAML frontmatter `alias` / `aliases`. Press `Enter` to open in the current tab, `Ctrl + Enter` to keep the current tab, or `Ctrl + Shift + Enter` to open in a right split pane.\n- **Object links and backlinks**: Connect notes, base records, tasks, and PDF annotations with `inkcove://` links and inspect incoming references in the right panel.\n- **Knowledge graph**: View connections across your workspace from the Home dashboard or graph view to find hubs and orphan notes."
+  },
+  {
+    "id": "ai-permissions-and-agents",
+    "questionZh": "怎么控制 AI 不能看隐私文件夹，或者自定义专属 Agent 和定时后台任务？",
+    "questionEn": "How do I restrict AI from private folders, or define custom Agents and scheduled background tasks?",
+    "answerZh": "可以按操作和文件夹设置权限，也可以配置 Agent 及其后台任务。\n\n- **动作级开关（「设置 → AI」）**：分别控制读文件、写文件、删文件、执行命令、联网和改设置；执行命令默认关闭。\n- **目录权限（AI 面板权限管理）**：内置文件工具按目录规则处理请求。可设为 `不可见（invisible）`、`只读（readonly）`、`建议修改（suggest）` 或 `允许修改（modify）`；不可见路径会从搜索和目录列表中过滤，只读允许读取，建议修改需审批。\n- **Markdown Agent 配置（`<工作区>/Agent配置/`）**：\n  - 在 `Agents/`、`Skills/`、`Tools/`、`MCPs/`、`QuickActions/` 下编辑 Markdown 文件，配置助手、选区快捷动作和外部 MCP。\n  - 在 `Tasks/` 下创建带 `schedule`（如 `daily:09:00`、`hourly`）的定时任务。写操作按自治级别处理，需要审批的修改进入收件箱。",
+    "answerEn": "Set permissions by action and folder, and configure agents and scheduled tasks separately.\n\n- **Action toggles (Settings → AI)**: Control file reads, writes, deletes, command execution, network access, and settings changes. Command execution is off by default.\n- **Folder rules (AI Panel Permissions)**: Built-in file tools follow these rules. Choose `invisible`, `readonly`, `suggest`, or `modify`. Invisible paths are filtered from search results and directory listings; read-only allows reading, and suggested edits require approval.\n- **Markdown Agent Config (`<workspace>/Agent配置/`)**:\n  - Edit Markdown files under `Agents/`, `Skills/`, `Tools/`, `MCPs/`, and `QuickActions/` to configure assistants, selection actions, and external MCP connections.\n  - Add tasks under `Tasks/` with a `schedule`, such as `daily:09:00` or `hourly`. Writes follow the configured autonomy level; changes that need approval are queued in the Inbox."
+  },
+  {
+    "id": "ai-memory-and-voice",
+    "questionZh": "AI 能跨会话记住我的习惯吗？支持语音转文字输入吗？",
+    "questionEn": "Can AI remember my preferences across chats, and does Inkcove support voice-to-text input?",
+    "answerZh": "都原生支持，且兼顾云端与完全离线方案：\n\n- **长期记忆**：AI 具备跨会话长期记忆库（按全局 / 知识库 / 文档作用域管理），支持每轮自动萃取值得保留的偏好与项目背景，也可以随时打开 AI 面板的 **记忆抽屉** 手动查看、置顶、修改或删除任意一条记忆；\n- **语音输入转写**：在 AI 输入框点击麦克风按钮，或直接输入 **`/voice`** 即可开始录音（单次最长 120 秒）；在「设置 → AI」中既可以配置 OpenAI 兼容云端转写，也可以接入完全离线的本机 **`whisper.cpp` CLI**。",
+    "answerEn": "Both are built in, with local-first options:\n\n- **Long-term Memory**: Persists preferences and project context across sessions (scoped globally, per library, or per document) with optional auto-extraction—open the **Memory Drawer** in the AI panel anytime to inspect, pin, edit, or delete entries;\n- **Voice Input**: Click the microphone button or type **`/voice`** in the AI composer to record up to 120 seconds, transcribed via an OpenAI-compatible endpoint or a fully offline local **`whisper.cpp` CLI**."
+  }
+]

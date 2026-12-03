@@ -1,0 +1,5 @@
+{
+  "desktop.config.position": "卡片坐标必须在 -100000 到 100000 之间",
+  "desktop.display.placement": "选择显示器的 workAreaPx。比较物理工作区边界时，宽高需要乘该显示器的 scale；x/y 可以为负。窗口会限制在最近的可用显示器内。如果缺少缩放或显示器数据，请询问用户的显示器和位置偏好，不要声称已检测到。",
+  "ui.desktop_cards.geometry.invalid_value": "%{field} 需要填写 %{min} 到 %{max} 之间的整数"
+}

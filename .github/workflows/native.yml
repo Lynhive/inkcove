@@ -1,0 +1,164 @@
+name: Native Rust
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "rust/**"
+      - "windows/host/**"
+      - "community/**"
+      - "shared/**"
+      - "tests/fixtures/**"
+      - "scripts/generate-icons.mjs"
+      - "scripts/cloudflare-pages/**"
+      - "browser-extension/**"
+      - "package.json"
+      - "public/logo.svg"
+      - ".github/workflows/native.yml"
+  pull_request:
+    paths:
+      - "rust/**"
+      - "windows/host/**"
+      - "community/**"
+      - "shared/**"
+      - "tests/fixtures/**"
+      - "scripts/generate-icons.mjs"
+      - "scripts/cloudflare-pages/**"
+      - "browser-extension/**"
+      - "package.json"
+      - "public/logo.svg"
+      - ".github/workflows/native.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the runner temp directory for Windows test workspaces
+        run: |
+          "TMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+          "TEMP=$env:RUNNER_TEMP" >> $env:GITHUB_ENV
+
+      - name: Set up Node for module-size checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check native module boundaries and version consistency
+        run: |
+          node tools/check-module-size.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/check-shared-primitives.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test tools/check-module-size.test.cjs tools/check-shared-primitives.test.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/check-versions.cjs
+
+      - name: Check translation catalogs
+        run: python crates/mochi-i18n/tools/check_catalogs.py
+
+      - name: Test Cloudflare publishing artifact integrity and signature validation
+        run: ./tools/test-prepare-publish-artifacts.ps1 -OutputDir (Join-Path $env:RUNNER_TEMP 'inkcove-publish-artifact-tests')
+
+      - name: Generate the Windows application icon
+        run: node ../scripts/generate-icons.mjs
+
+      - name: Install Rust 1.89
+        uses: dtolnay/rust-toolchain@1.89.0
+        with:
+          components: rustfmt, clippy
+
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Check all targets and features with Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked
+
+      - name: Test documentation examples
+        run: cargo test --workspace --doc --all-features --locked
+
+      - name: Build API documentation
+        run: cargo doc --workspace --all-features --no-deps --locked
+
+      - name: Run workspace tests
+        run: cargo test --workspace --all-targets --all-features --locked
+
+      - name: Test standalone pack installation and native extension loading
+        run: |
+          cargo test --locked -p mochi-core -p mochi-app official_packs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p mochi-app native_surface
+
+      - name: Test independent community release packaging
+        run: python -m unittest discover -s ../community/tools -p test_package_release.py -v
+
+      - name: Build and verify standalone release binaries
+        run: |
+          ./tools/build-release-binaries.ps1
+          $stage = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'inkcove-release-binaries')
+          Copy-Item -LiteralPath target/release/Inkcove.exe -Destination $stage
+          foreach ($helper in 'inkcove-workflow','inkcove-clipper-host','inkcove-community','inkcove-mcp','inkcove-plugin') {
+            Copy-Item -LiteralPath "target/release/$helper.exe" -Destination $stage
+          }
+          ./tools/verify-release-binaries.ps1 -Directory $stage
+          ./tools/test-package-official-packs.ps1 -TargetDir target -OutputDir (Join-Path $env:RUNNER_TEMP 'inkcove-official-packs')
+
+      - name: Build web clipper packages for the standalone installer
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: browser-extension
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run package
+
+      - name: Package the Windows standalone installer and Cloudflare publishing artifacts
+        if: github.event_name == 'workflow_dispatch'
+        run: ./tools/package-native.ps1 -UseBuiltBinaries -OutputDir (Join-Path $env:RUNNER_TEMP 'inkcove-windows-dist')
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: inkcove-cloudflare-pages
+          if-no-files-found: error
+          path: ${{ runner.temp }}/inkcove-windows-dist/publish/pages/
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: inkcove-cloudflare-r2
+          if-no-files-found: error
+          path: ${{ runner.temp }}/inkcove-windows-dist/publish/r2/
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: inkcove-windows-standalone
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/inkcove-windows-dist/*-Setup.exe
+            ${{ runner.temp }}/inkcove-windows-dist/*-Setup.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: inkcove-web-clipper-marketplace-zips
+          if-no-files-found: error
+          path: browser-extension/artifacts/*.zip

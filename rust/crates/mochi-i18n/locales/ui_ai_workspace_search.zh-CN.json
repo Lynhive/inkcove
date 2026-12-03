@@ -1,0 +1,19 @@
+{
+  "ui.ai_workspace.search.mode.all": "全部",
+  "ui.ai_workspace.search.mode.document": "文档内",
+  "ui.ai_workspace.search.mode.title": "按标题",
+  "ui.ai_workspace.search.mode.session": "按会话",
+  "ui.ai_workspace.search.placeholder.all": "搜索文档关键词、标题或会话",
+  "ui.ai_workspace.search.placeholder.document": "搜索文档内关键词",
+  "ui.ai_workspace.search.placeholder.title": "按标题搜索文档与会话",
+  "ui.ai_workspace.search.placeholder.session": "按会话搜索标题与内容",
+  "ui.ai_workspace.search.external_match": "匹配外部日志内容",
+  "ui.ai_workspace.search.linked_document": "关联文档：%{title}",
+  "ui.ai_workspace.search.document_matches": "文档匹配 (%{count})",
+  "ui.ai_workspace.search.external_loading": "正在读取 %{agent} 日志…",
+  "ui.ai_workspace.search.external_empty": "没有找到 %{agent} 日志",
+  "ui.ai_workspace.search.external_path_hint": "在设置中选择日志目录或数据库",
+  "ui.ai_workspace.search.external_detected_path": "检测路径：%{path}",
+  "ui.ai_workspace.search.group_by_project": "按项目分组",
+  "ui.ai_workspace.search.group_by_date": "按时间分组"
+}

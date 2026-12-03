@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="mochi-interactive" content="1">
+<title>深度优先搜索（DFS）</title>
+<style>
+:root { --bg: #0f172a; --edge: #475569; --visit: #f59e0b; --done: #22c55e; }
+canvas { background: var(--bg); border-radius: 12px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>深度优先搜索（DFS）</h1>
+<p>从 <b>A</b> 出发，按字母顺序访问邻居。橙色是当前节点，绿色是已访问节点，蓝色边是刚压入栈的邻居。</p>
+<canvas id="graph" width="640" height="400"></canvas>
+<div class="controls">
+  <button id="step">下一步</button>
+  <button id="play">自动播放</button>
+  <button id="reset">重置</button>
+  <label>速度 <input id="speed" type="range" min="100" max="1500" step="100" value="600"></label>
+  <span id="speed-label">600 ms</span>
+</div>
+<h3>栈</h3>
+<div id="stack"></div>
+<h3>访问顺序</h3>
+<ol id="order"></ol>
+<p id="done" class="hidden">遍历完成：每个节点恰好访问一次。</p>
+<script>
+const nodes = {
+  A: [320, 50], B: [160, 150], C: [480, 150], D: [80, 270], E: [240, 270],
+  F: [400, 270], G: [560, 270], H: [160, 360], I: [480, 360],
+};
+const edges = [['A','B'],['A','C'],['B','D'],['B','E'],['C','F'],['C','G'],['E','H'],['F','I'],['E','F']];
+const adj = {};
+for (const id in nodes) adj[id] = [];
+for (const [a, b] of edges) { adj[a].push(b); adj[b].push(a); }
+
+const canvas = document.getElementById('graph');
+const ctx = canvas.getContext('2d');
+const stackEl = document.getElementById('stack');
+const orderEl = document.getElementById('order');
+const speed = document.getElementById('speed');
+let steps, last, timer = null;
+
+function* dfs(start) {
+  const stack = [start], visited = new Set();
+  while (stack.length) {
+    const cur = stack.pop();
+    if (visited.has(cur)) continue;
+    visited.add(cur);
+    yield { type: 'visit', cur, stack: [...stack], visited: new Set(visited) };
+    for (const nb of [...adj[cur]].sort().reverse()) {
+      if (!visited.has(nb)) {
+        stack.push(nb);
+        yield { type: 'push', cur, nb, stack: [...stack], visited: new Set(visited) };
+      }
+    }
+  }
+  yield { type: 'done', stack: [], visited };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const visited = last ? last.visited : new Set();
+  ctx.lineWidth = 3;
+  for (const [a, b] of edges) {
+    const active = last && last.type === 'push' && ((last.cur === a && last.nb === b) || (last.cur === b && last.nb === a));
+    ctx.strokeStyle = active ? '#38bdf8' : visited.has(a) && visited.has(b) ? '#22c55e' : '#475569';
+    ctx.beginPath();
+    ctx.moveTo(...nodes[a]);
+    ctx.lineTo(...nodes[b]);
+    ctx.stroke();
+  }
+  for (const id in nodes) {
+    const [x, y] = nodes[id];
+    const current = last && last.cur === id && last.type !== 'done';
+    ctx.beginPath();
+    ctx.arc(x, y, 24, 0, Math.PI * 2);
+    ctx.fillStyle = current ? '#f59e0b' : visited.has(id) ? '#22c55e' : '#334155';
+    ctx.shadowColor = current ? '#f59e0b' : 'transparent';
+    ctx.shadowBlur = current ? 18 : 0;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(id, x, y);
+  }
+}
+
+function render() {
+  const stack = last ? last.stack : ['A'];
+  stackEl.innerHTML = stack.map((s, i) => `<span class="${i === stack.length - 1 ? 'top' : 'item'}">${s}</span>`).join('') || '（空）';
+  draw();
+}
+
+function step() {
+  const next = steps.next();
+  if (next.done) return;
+  last = next.value;
+  if (last.type === 'visit') {
+    const li = document.createElement('li');
+    li.textContent = '访问 ' + last.cur;
+    orderEl.appendChild(li);
+  }
+  if (last.type === 'done') {
+    stop();
+    document.getElementById('step').disabled = true;
+    document.getElementById('done').classList.remove('hidden');
+  }
+  render();
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  document.getElementById('play').textContent = '自动播放';
+}
+
+function reset() {
+  stop();
+  steps = dfs('A');
+  last = null;
+  orderEl.innerHTML = '';
+  document.getElementById('step').disabled = false;
+  document.getElementById('done').classList.add('hidden');
+  render();
+}
+
+document.getElementById('step').addEventListener('click', step);
+document.getElementById('reset').addEventListener('click', reset);
+document.getElementById('play').addEventListener('click', () => {
+  if (timer) return stop();
+  document.getElementById('play').textContent = '暂停';
+  timer = setInterval(step, +speed.value);
+});
+speed.addEventListener('input', () => {
+  document.getElementById('speed-label').textContent = speed.value + ' ms';
+  if (timer) { clearInterval(timer); timer = setInterval(step, +speed.value); }
+});
+document.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'ArrowRight') step(); });
+reset();
+</script>
+</body>
+</html>

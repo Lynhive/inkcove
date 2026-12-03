@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 3,
+  "id": "example.markdown-services",
+  "name": "Markdown 服务",
+  "version": "1.0.0",
+  "description": "演示可替换服务与中间件：片段搜索、CSV 格式化与表格预览、“统计字数”工作流节点、保存前中间件（before / after / onError）与搜索别名。",
+  "author": "Inkcove",
+  "engines": { "inkcove": ">=1.4.0", "inkcoveApi": "^1.2.0" },
+  "main": "main.js",
+  "permissions": ["workspace-read", "workspace-write", "plugin-storage"],
+  "contributes": {
+    "searchProviders": [
+      { "id": "snippets", "title": "Markdown 片段", "description": "常用 Markdown 写法" }
+    ],
+    "formatters": [
+      { "id": "csv", "title": "CSV 对齐", "extensions": [".csv"] }
+    ],
+    "previewProviders": [
+      { "id": "csv", "title": "CSV 表格", "extensions": [".csv", ".tsv"] }
+    ],
+    "workflowNodes": [
+      {
+        "id": "word-count",
+        "title": "统计字数",
+        "description": "统计上游输出文字的字数与段落数",
+        "inputs": { "text": "string" },
+        "config": { "minWords": 0 }
+      }
+    ]
+  }
+}

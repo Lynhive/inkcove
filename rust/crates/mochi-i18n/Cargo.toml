@@ -1,0 +1,22 @@
+[package]
+name = "mochi-i18n"
+description = "Inkcove 多语言文案目录与运行时语言切换"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rust-i18n = "=4.2.0"
+# 保持代码生成器的 YAML 依赖兼容工作区 Rust 1.89 MSRV。
+rust-i18n-macro = "=4.2.0"
+rust-i18n-support = "=4.2.0"
+
+[build-dependencies]
+serde.workspace = true
+serde_json.workspace = true

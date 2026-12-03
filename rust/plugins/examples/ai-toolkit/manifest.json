@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 3,
+  "id": "example.ai-toolkit",
+  "name": "AI 工具箱",
+  "version": "1.0.0",
+  "description": "为 Inkcove AI 提供两个工具和一份 Skill，并在发送消息前展开 {{today}} 等占位符。",
+  "author": "Inkcove",
+  "main": "main.js",
+  "exports": ["outline"],
+  "activationEvents": ["onHook:ai.willSendMessage"],
+  "permissions": ["ai-write", "workspace-read"],
+  "contributes": {
+    "aiTools": [
+      {
+        "name": "document_outline",
+        "description": "读取工作区中的 Markdown 文件，返回标题大纲（级别、文字、行号）。",
+        "effect": "read",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": { "type": "string", "description": "工作区内的文件路径" }
+          },
+          "required": ["path"]
+        }
+      },
+      {
+        "name": "date_info",
+        "description": "返回今天的日期、星期和 ISO 周数。",
+        "effect": "read",
+        "parameters": { "type": "object", "properties": {} }
+      }
+    ],
+    "aiSkills": [
+      { "file": "skills/outline.md" }
+    ]
+  }
+}

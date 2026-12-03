@@ -1,0 +1,334 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "base_create_records",
+      "description": "在已有 .mcb 数据表中批量创建记录；新增2条及以上记录时优先使用。一次提交 2–200 条，所有 values 和稳定 ID 先整体校验，再一次写入或生成一个待批准提案；同 ID 同内容会幂等跳过。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": ".mcb 路径；省略使用当前 .mcb"
+          },
+          "tableId": {
+            "type": "string",
+            "description": "base_get_schema 返回的数据表 ID"
+          },
+          "records": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 200,
+            "description": "要新增的记录；每项必须有 values，可选稳定 recordId",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recordId": {
+                  "type": "string",
+                  "description": "可选稳定记录 ID；同 ID 同 values 重试会幂等跳过"
+                },
+                "values": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "description": "字段 ID 到单元格值；选择字段存选项 ID，reference 存去重 inkcove://open URL 字符串数组"
+                }
+              },
+              "required": [
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "tableId",
+          "records"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "document_blocks_list",
+      "description": "按持久化 blockId 列出 Markdown 文档的结构化块。优先用于阅读、定位和后续修改文档内容；返回的块 ID 不是行号，文档未持久化 ID 时只报告 needsConversion，不会偷偷改写文件。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "文档路径；省略时使用当前活动文档"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "document_block_read",
+      "description": "按稳定持久化 blockId 读取一个 Markdown 块的当前文本和原文哈希。用户说某个块、某段块内容时先用此工具；未持久化 ID 的文档返回 needsConversion，绝不把行号当块 ID。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "文档路径；省略时使用当前活动文档"
+          },
+          "blockId": {
+            "type": "string",
+            "description": "document_blocks_list 返回的持久化块 ID"
+          },
+          "requestConversion": {
+            "type": "boolean",
+            "description": "文档没有持久化块 ID 时是否请求界面显示转换入口；请求不等于自动写入"
+          }
+        },
+        "required": [
+          "blockId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "document_block_propose_edit",
+      "description": "为一个或多个指定 blockId 生成逐块待批准修改提案。每个块独立进入审批收件箱；必须携带读取到的 blockId、originalHash、oldText、newText 和 path，宿主会以当前未保存缓冲区再次校验。此工具永远不直接写文件，也不自动批准。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "文档路径；省略时使用当前活动文档"
+          },
+          "edits": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "description": "每个元素对应一个独立审批的块修改",
+            "items": {
+              "type": "object",
+              "properties": {
+                "blockId": {
+                  "type": "string",
+                  "description": "持久化块 ID，不是行号"
+                },
+                "originalHash": {
+                  "type": "string",
+                  "description": "document_block_read 返回的原文哈希"
+                },
+                "oldText": {
+                  "type": "string",
+                  "description": "document_block_read 返回的完整原文"
+                },
+                "newText": {
+                  "type": "string",
+                  "description": "建议替换成的完整块文本"
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "展示给用户的简短说明"
+                }
+              },
+              "required": [
+                "blockId",
+                "originalHash",
+                "oldText",
+                "newText"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "edits"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "activity_range",
+      "description": "读取完整可见日期范围的全部应用活动与按路径去重写作文档。仅file_create/file_save算写作，file_open不算；不使用首页topNotes截断。未保存与应用外修改可能未记录。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "agenda_report_context",
+      "description": "读取日/周/月完整事实：写作、新建、保存、事项与排期、项目/愿景/目标及关联、全部保留变更日志和事实局限。当前状态不是当期历史；不修改数据。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "agenda_report_create",
+      "description": "保存用户要求的AI创作日/周/月报告为日程待办库.mc新文件。必须提供真实summary/progress/risks/reflection，不能用静态模板冒充AI报告；用户授权只允许报告输出。已有本期报告时返回needs_decision，先询问；重新生成授权后allowNewVersion=true，保留旧稿不覆盖。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          "date": {
+            "type": "string"
+          },
+          "report": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string"
+              },
+              "progress": {
+                "type": "string"
+              },
+              "risks": {
+                "type": "string"
+              },
+              "reflection": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "summary",
+              "progress",
+              "risks",
+              "reflection"
+            ],
+            "additionalProperties": false
+          },
+          "userAuthorized": {
+            "type": "boolean"
+          },
+          "allowNewVersion": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "report",
+          "userAuthorized"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "agenda_document_links",
+      "description": "日程文档关联CRUD。list按itemId；by_document按path；先列具体文档/稳定事项ID/祖先范围与理由询问，获得授权后attach_batch一次提交selections。set替换手工关联，detach解除指定项；读取或报告生成不会自动挂载，自动执行不代替用户关联授权。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "by_document",
+              "attach_batch",
+              "set",
+              "detach"
+            ]
+          },
+          "itemId": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "itemIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 200
+                },
+                "includeGoals": {
+                  "type": "boolean"
+                },
+                "includeWishes": {
+                  "type": "boolean"
+                },
+                "includeProjects": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "path",
+                "itemIds"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 200
+          },
+          "userAuthorized": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

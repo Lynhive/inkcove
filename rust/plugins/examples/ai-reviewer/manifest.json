@@ -1,0 +1,57 @@
+{
+  "manifestVersion": 3,
+  "id": "example.ai-reviewer",
+  "name": "审稿助手",
+  "version": "1.0.0",
+  "description": "演示扩展平台 2.0 的 AI 能力：插件 Agent、补充上下文、工具执行策略、模型路由、回复后处理，以及用 inkcove.ai.run 编排的“写作者 → 审稿人”双 Agent 流水线。",
+  "author": "Inkcove",
+  "engines": { "inkcove": ">=1.4.0", "inkcoveApi": "^1.2.0" },
+  "main": "main.js",
+  "activationEvents": ["onStartup"],
+  "permissions": ["ai-read", "ai-write", "ai-run", "workspace-read", "plugin-storage"],
+  "enabledApiProposals": ["aiRun"],
+  "capabilities": { "workspace-read": ["**/*.md", "术语表.json"] },
+  "contributes": {
+    "commands": [
+      { "id": "example.ai-reviewer.review", "title": "审稿助手：审读当前笔记", "category": "AI" }
+    ],
+    "configuration": [
+      { "key": "quickModel", "type": "string", "default": "", "title": "短问题使用的模型（留空不改派）" },
+      { "key": "signature", "type": "boolean", "default": false, "title": "在 AI 回复末尾标注“已经过审稿助手”" }
+    ],
+    "aiAgents": [
+      {
+        "id": "reviewer",
+        "name": "审稿人",
+        "description": "逐段审读笔记并给出可执行的修改建议，不直接改写文件",
+        "instructions": "agents/reviewer.md",
+        "tools": ["file_read", "word_stats"],
+        "maxTurns": 6
+      },
+      {
+        "id": "writer",
+        "name": "改写者",
+        "description": "按审稿意见给出改写后的段落",
+        "instructions": "agents/writer.md",
+        "tools": [],
+        "maxTurns": 2
+      }
+    ],
+    "aiTools": [
+      {
+        "name": "word_stats",
+        "description": "统计文本的字数与段落数",
+        "effect": "read",
+        "parameters": {
+          "type": "object",
+          "properties": { "text": { "type": "string" } },
+          "required": ["text"]
+        }
+      }
+    ],
+    "aiContextProviders": [
+      { "id": "glossary", "title": "项目术语表", "description": "根据消息中出现的术语附上定义" }
+    ]
+  },
+  "exports": ["review"]
+}

@@ -1,0 +1,67 @@
+{
+  "manifestVersion": 3,
+  "id": "example.dusk-theme",
+  "name": "暮色主题",
+  "version": "1.0.0",
+  "description": "纯声明式外观插件：深浅两套主题、圆角文件夹图标、INI 语法高亮与“专注写作”布局预设。不含代码、不需要权限。",
+  "author": "Inkcove",
+  "engines": { "inkcove": ">=1.4.0", "inkcoveApi": "^1.2.0" },
+  "contributes": {
+    "themes": [
+      {
+        "id": "dusk",
+        "label": "暮色（深色）",
+        "dark": true,
+        "colors": {
+          "background": "#232136",
+          "surface": "#2a273f",
+          "surfaceMuted": "#26233a",
+          "surfaceElevated": "#393552",
+          "border": "#44415a",
+          "foreground": "#e0def4",
+          "muted": "#908caa",
+          "accent": "#c4a7e7",
+          "danger": "#eb6f92",
+          "warning": "#f6c177"
+        }
+      },
+      {
+        "id": "dawn",
+        "label": "晨曦（浅色）",
+        "dark": false,
+        "colors": {
+          "background": "#faf4ed",
+          "surface": "#fffaf3",
+          "surfaceMuted": "#f2e9e1",
+          "border": "#dfdad9",
+          "foreground": "#575279",
+          "muted": "#797593",
+          "accent": "#907aa9"
+        }
+      }
+    ],
+    "iconPacks": [
+      { "id": "rounded", "label": "圆角文件夹", "icons": { "Folder": "icons/folder.svg" } }
+    ],
+    "syntaxes": [
+      {
+        "language": "ini",
+        "aliases": ["conf", "cfg"],
+        "rules": [
+          { "token": "comment", "pattern": "^\\s*[;#].*$" },
+          { "token": "keyword", "pattern": "^\\s*\\[[^\\]]+\\]" },
+          { "token": "variable", "pattern": "^\\s*[A-Za-z0-9_.-]+" },
+          { "token": "string", "pattern": "=.*$" }
+        ]
+      }
+    ],
+    "layouts": [
+      {
+        "id": "focus",
+        "label": "专注写作",
+        "description": "收起导航栏、放大界面字号",
+        "settings": { "navigation.collapsed": true, "appearance.uiFontSize": 15 }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ui.today_schedule.all_day": "全天",
+  "ui.today_schedule.empty": "今天没有安排",
+  "ui.today_schedule.title": "今日事项",
+  "ui.today_schedule.todo.backlog": "待办",
+  "ui.today_schedule.todo.completed_today": "已完成",
+  "ui.today_schedule.todo.doing": "进行中",
+  "ui.today_schedule.todo.due_today": "今天截止",
+  "ui.today_schedule.todo.overdue": "已逾期",
+  "ui.today_schedule.todo.planned_today": "计划今天",
+  "ui.today_schedule.todo.scheduled": "已安排",
+  "ui.today_schedule.todo.task": "待办"
+}

@@ -1,0 +1,13 @@
+{
+  "onboarding.initial.name": "欢迎使用 Inkcove.md",
+  "onboarding.initial.body": "# 欢迎使用 Inkcove\n\n在这里写下你的第一条笔记。\n",
+  "onboarding.sample.folder": "Inkcove 示例库",
+  "onboarding.sample.welcome.name": "00-欢迎来到 Inkcove.md",
+  "onboarding.sample.welcome.body": "# 欢迎来到 Inkcove\n\n- [[01-双链与知识图谱]]\n- [[02-多维表格与任务管理]]\n- [[03-与 AI 协作]]\n\n按 `%{quick_open}` 搜索并打开笔记。\n",
+  "onboarding.sample.links.name": "01-双链与知识图谱.md",
+  "onboarding.sample.links.body": "# 双链与知识图谱\n\n用 `[[笔记名称]]` 链接另一篇笔记，例如 [[00-欢迎来到 Inkcove]]。\n\n打开「知识图谱」查看工作区内的笔记关联。滚轮缩放，拖动平移。\n",
+  "onboarding.sample.tasks.name": "02-多维表格与任务管理.md",
+  "onboarding.sample.tasks.body": "# 多维表格与任务管理\n\n- [ ] 新建多维表格（`.mcb`），在笔记中嵌入链接视图。\n- [ ] 打开一条记录，添加子文档。\n\n[[00-欢迎来到 Inkcove]]\n",
+  "onboarding.sample.assistant.name": "03-与 AI 协作.md",
+  "onboarding.sample.assistant.body": "# 与 AI 协作\n\n1. 选中文字，通过右键菜单让 AI 改写，在编辑器内审阅修改。\n2. 在 AI 面板中输入 `@` 引用笔记或今日日程，输入 `/` 选择技能。\n\n[[00-欢迎来到 Inkcove]]\n"
+}

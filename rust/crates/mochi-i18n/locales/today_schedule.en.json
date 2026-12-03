@@ -1,0 +1,13 @@
+{
+  "ui.today_schedule.all_day": "All day",
+  "ui.today_schedule.empty": "Nothing planned for today",
+  "ui.today_schedule.title": "Today's agenda",
+  "ui.today_schedule.todo.backlog": "To do",
+  "ui.today_schedule.todo.completed_today": "Done",
+  "ui.today_schedule.todo.doing": "In progress",
+  "ui.today_schedule.todo.due_today": "Due today",
+  "ui.today_schedule.todo.overdue": "Overdue",
+  "ui.today_schedule.todo.planned_today": "Planned",
+  "ui.today_schedule.todo.scheduled": "Scheduled",
+  "ui.today_schedule.todo.task": "To do"
+}

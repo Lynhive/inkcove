@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="Lynhive.104762103A918" Publisher="CN=3586B4E4-94A2-4304-83FA-1527E1E0E246" Version="1.5.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Inkcove</DisplayName>
+    <PublisherDisplayName>Lynhive</PublisherDisplayName>
+    <Description>Inkcove — Local-first personal knowledge workspace for notes, bases, canvas, schedule, and AI.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="zh-cn" />
+  </Resources>
+  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" /></Dependencies>
+  <Applications>
+    <Application Id="Mochi" Executable="Inkcove.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Inkcove" Description="Inkcove — Local-first personal knowledge workspace" BackgroundColor="transparent"
+          Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask" Executable="inkcove-store-startup.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="MochiStartup" Enabled="false" DisplayName="Inkcove" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>

@@ -1,0 +1,32 @@
+[package]
+name = "mochi-blocks"
+description = "墨池文档块模型：稳定引用、修改审批及可选的 Git 同步与向量检索"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+sync = ["dep:git2"]
+retrieval = ["dep:rusqlite", "dep:ureq", "dep:sqlite-vec"]
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+pulldown-cmark = "0.13.6"
+sha2 = "0.10"
+getrandom = "0.4"
+git2 = { version = "0.21.0", default-features = false, optional = true }
+rusqlite = { version = "0.41.0", features = ["bundled"], optional = true }
+ureq = { version = "3.4.0", default-features = false, features = ["json", "native-tls"], optional = true }
+sqlite-vec = { version = "=0.1.9", optional = true }
+
+[dev-dependencies]
+tempfile = "3"

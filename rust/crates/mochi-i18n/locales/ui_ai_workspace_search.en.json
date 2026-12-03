@@ -1,0 +1,19 @@
+{
+  "ui.ai_workspace.search.mode.all": "All",
+  "ui.ai_workspace.search.mode.document": "In docs",
+  "ui.ai_workspace.search.mode.title": "Titles",
+  "ui.ai_workspace.search.mode.session": "Chats",
+  "ui.ai_workspace.search.placeholder.all": "Search documents and chats",
+  "ui.ai_workspace.search.placeholder.document": "Search document content",
+  "ui.ai_workspace.search.placeholder.title": "Search document and chat titles",
+  "ui.ai_workspace.search.placeholder.session": "Search chats",
+  "ui.ai_workspace.search.external_match": "Matching external chat",
+  "ui.ai_workspace.search.linked_document": "Linked document: %{title}",
+  "ui.ai_workspace.search.document_matches": "Document matches (%{count})",
+  "ui.ai_workspace.search.external_loading": "Loading %{agent} chats…",
+  "ui.ai_workspace.search.external_empty": "No %{agent} chats found",
+  "ui.ai_workspace.search.external_path_hint": "Choose a log folder or database in Settings",
+  "ui.ai_workspace.search.external_detected_path": "Detected path: %{path}",
+  "ui.ai_workspace.search.group_by_project": "Group by project",
+  "ui.ai_workspace.search.group_by_date": "Group by date"
+}

@@ -1,0 +1,18 @@
+{$SYNC_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 20MB
+	}
+	# Only the sync API and health checks are public; metrics stay internal.
+	@api path /v1/* /healthz /readyz
+	handle @api {
+		reverse_proxy sync:8080
+	}
+	handle {
+		respond 404
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

@@ -1,0 +1,10 @@
+{
+  "name": "inkcove-native-build",
+  "private": true,
+  "version": "1.5.0",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "check:native-modules": "node rust/tools/check-module-size.cjs && node --test rust/tools/check-module-size.test.cjs",
+    "check:versions": "node rust/tools/check-versions.cjs"
+  }
+}

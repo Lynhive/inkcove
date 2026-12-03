@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="style.css" />
+    <title data-i18n="popupPageTitle">Inkcove</title>
+  </head>
+  <body class="popup">
+    <header class="app-header">
+      <img src="icons/32.png" width="28" height="28" alt="" />
+      <div>
+        <h1 data-i18n="popupHeaderTitle">Inkcove</h1>
+        <span id="workspace" class="hint" data-i18n="connectingWorkspace">Connecting to local Inkcove…</span>
+      </div>
+      <button id="settings" class="quiet" data-i18n="settingsButton" data-i18n-title="settingsTooltip" title="Extension Settings">Settings</button>
+    </header>
+    <main>
+      <label for="title" data-i18n="articleTitleLabel">Title</label><input id="title" data-i18n-placeholder="articleTitlePlaceholder" placeholder="Webpage title" maxlength="200" />
+      <div class="columns">
+        <div>
+          <label for="mode" data-i18n="clipModeLabel">Content</label
+          ><select id="mode">
+            <option value="article" data-i18n="clipModeArticle">Full article</option>
+            <option value="selection" data-i18n="clipModeSelection">Selected text</option>
+            <option value="screenshot" data-i18n="clipModeScreenshot">Screenshot</option>
+          </select>
+        </div>
+        <div>
+          <label for="format" data-i18n="saveFormatLabel">Format</label
+          ><select id="format">
+            <option value="markdown" data-i18n="formatMarkdown">Markdown</option>
+            <option value="html" data-i18n="formatHtml">HTML Reader</option>
+            <option value="pdf" data-i18n="formatPdf">PDF</option>
+          </select>
+        </div>
+      </div>
+      <label class="check" id="crop-row" hidden
+        ><input type="checkbox" id="crop" /><span data-i18n="cropScreenshotLabel">Select screenshot region</span></label
+      >
+      <label class="check" id="images-row"
+        ><input type="checkbox" id="images" checked /><span data-i18n="saveOfflineImagesLabel">Save offline images (request image hosts on demand)</span></label
+      >
+      <p id="format-help" class="hint"></p>
+      <div class="actions">
+        <button id="inbox" class="primary" disabled data-i18n="saveToInbox">Quick Save to Inbox</button
+        ><button id="default" disabled data-i18n="saveToDefault">Save to Default Library</button
+        ><button id="custom" disabled data-i18n="chooseLocation">Choose Location</button>
+      </div>
+      <section id="picker" hidden>
+        <div class="section-title" data-i18n="pickerTitle">Choose Library / Folder</div>
+        <div id="tree" class="tree"></div>
+        <p id="target" class="hint" data-i18n="pickerHint">Select a destination folder</p>
+        <button id="save-custom" class="primary" disabled data-i18n="saveCustomLocation">Save to Selected Folder</button>
+      </section>
+      <p id="message" role="status" aria-live="polite"></p>
+      <section>
+        <div class="section-title" data-i18n="recentClips">Recent Saves</div>
+        <div id="jobs"></div>
+      </section>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "ui.agenda.compatibility.banner": "Read-only protection · Some agenda data needs a newer version.",
+  "ui.agenda.compatibility.details": "View details",
+  "ui.agenda.compatibility.close": "Back to agenda",
+  "ui.agenda.compatibility.title": "Read-only agenda details",
+  "ui.agenda.compatibility.known_record": "Record details · Editing is disabled for this file",
+  "ui.agenda.compatibility.unsupported": "Records with unsupported data (%{count})",
+  "ui.agenda.compatibility.empty": "All records with supported values remain available to view. Editing is disabled to preserve the original file.",
+  "ui.agenda.compatibility.reason": "Why editing is disabled",
+  "ui.agenda.compatibility.raw": "Original record",
+  "ui.agenda.compatibility.raw_document": "Complete original agenda file"
+}

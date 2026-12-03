@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="style.css" />
+    <title data-i18n="optionsPageTitle">Inkcove Browser Extension Settings</title>
+  </head>
+  <body class="options">
+    <header class="app-header">
+      <img src="icons/48.png" width="40" height="40" alt="" />
+      <h1 data-i18n="optionsHeaderTitle">Browser Extension Settings</h1>
+    </header>
+    <main>
+      <section class="card">
+        <h2 id="connection-status" data-i18n="connectHeading">Connect to Inkcove</h2>
+        <p class="hint" data-i18n="connectHint">Confirm the pairing prompt in both your browser and Inkcove. Multiple browsers are supported.</p>
+        <div class="columns">
+          <a id="connect" class="button primary" data-i18n="connectButton">Connect Inkcove</a>
+          <button id="cancel" hidden data-i18n="cancelWaitingButton">Cancel</button>
+          <button id="disconnect" hidden data-i18n="disconnectButton">Disconnect</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+      <section id="storage" class="card" hidden>
+        <h2 data-i18n="defaultStorageHeading">Default Destination</h2>
+        <p id="default-label"></p>
+        <div id="tree" class="tree"></div>
+        <p id="target" class="hint"></p>
+        <button id="set-default" disabled data-i18n="setDefaultButton">Set as Default</button>
+      </section>
+    </main>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "files": {},
+  "cases": [
+    { "name": "AI 工具", "tool": "word_stats", "payload": { "text": "一段\n\n两段" }, "expect": { "paragraphs": 2 } },
+    { "name": "上下文提供者：命中术语", "service": "ai.context/glossary", "payload": { "message": "Inkcove是什么？" }, "expectContains": "本地优先" },
+    { "name": "上下文提供者：没有术语时不提供", "service": "ai.context/glossary", "payload": { "message": "你好" }, "expect": null },
+    { "name": "禁止删除", "filter": "ai.tool.willExecute",
+      "payload": { "name": "file_delete", "args": {}, "agentId": "inkcove", "decision": "allow", "reason": "" },
+      "expect": { "decision": "deny" } },
+    { "name": "写合同需要确认", "filter": "ai.tool.willExecute",
+      "payload": { "name": "file_write", "args": { "path": "合同/a.md" }, "agentId": "inkcove", "decision": "allow", "reason": "" },
+      "expect": { "decision": "ask" } },
+    { "name": "其他工具放行", "filter": "ai.tool.willExecute",
+      "payload": { "name": "file_read", "args": { "path": "a.md" }, "agentId": "inkcove", "decision": "allow", "reason": "" },
+      "expect": { "decision": "allow" } }
+  ]
+}

@@ -1,0 +1,32 @@
+[package]
+name = "mochi-plugin-host"
+description = "Inkcove第三方代码插件宿主：隔离的 QuickJS 运行时、钩子与事件总线、贡献点注册表与权限门"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "inkcove-plugin"
+path = "src/bin/mochi-plugin.rs"
+
+[dependencies]
+mochi-core = { path = "../mochi-core" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+# 与互动页面共用同一版本的 QuickJS 引擎，避免重复编译 C 代码。
+rquickjs = "=0.14.0"
+url = "2.5.9"
+ureq = { version = "3.4.0", default-features = false, features = ["json", "native-tls"] }
+
+[dev-dependencies]
+tempfile = "3"

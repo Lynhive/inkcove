@@ -1,0 +1,13 @@
+{
+  "onboarding.initial.name": "Welcome to Inkcove.md",
+  "onboarding.initial.body": "# Welcome to Inkcove\n\nWrite your first note here.\n",
+  "onboarding.sample.folder": "Inkcove Sample Vault",
+  "onboarding.sample.welcome.name": "00-Welcome to Inkcove.md",
+  "onboarding.sample.welcome.body": "# Welcome to Inkcove\n\n- [[01-Links and Knowledge Graph]]\n- [[02-Bases and Tasks]]\n- [[03-Working with AI]]\n\nPress `%{quick_open}` to find and open a note.\n",
+  "onboarding.sample.links.name": "01-Links and Knowledge Graph.md",
+  "onboarding.sample.links.body": "# Links and Knowledge Graph\n\nUse `[[Note title]]` to link to another note, such as [[00-Welcome to Inkcove]].\n\nOpen Knowledge Graph to explore links across the workspace. Scroll to zoom and drag to pan.\n",
+  "onboarding.sample.tasks.name": "02-Bases and Tasks.md",
+  "onboarding.sample.tasks.body": "# Bases and Tasks\n\n- [ ] Create a base (`.mcb`) and embed a linked view in a note.\n- [ ] Open a record and add a subdocument.\n\n[[00-Welcome to Inkcove]]\n",
+  "onboarding.sample.assistant.name": "03-Working with AI.md",
+  "onboarding.sample.assistant.body": "# Working with AI\n\n1. Select text, then open the context menu to ask AI to revise it. Review the change in the editor.\n2. In the AI panel, type `@` to reference a note or today's agenda, or `/` to choose a skill.\n\n[[00-Welcome to Inkcove]]\n"
+}

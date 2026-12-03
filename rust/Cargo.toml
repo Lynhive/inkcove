@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = ["crates/mochi-platform", "crates/mochi-core", "crates/mochi-app", "crates/mochi-blocks", "crates/mochi-installer", "crates/mochi-i18n", "crates/mochi-sync", "crates/mochi-plugin-host", "crates/mochi-ui-kit", "crates/inkcove-surface-pack", "vendor/ratex-render"]
+
+[workspace.package]
+version = "1.5.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/Lynhive/inkcove"
+# 这些 crate 只作为应用的组成部分发布，不上传 crates.io。
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+# 保留会话 JSON 的原键序，避免读写时重排历史消息。
+# 画布坐标与内容修订号必须经 JSON 读写后原样保留。
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+anyhow = "1"
+
+[patch.crates-io]
+ratex-render = { path = "vendor/ratex-render" }
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+invalid_html_tags = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
+debug-assertions = false
+# 保留 unwind 以便后台同步、工作流与提供商检测的 catch_unwind 隔离生效，不因单线程异常导致整应用静默秒退。
+panic = "unwind"
+strip = "symbols"
+
+# 开发期的优化构建单独存放，避免与正在运行的 Debug 可执行文件互相干扰。
+[profile.native-dev]
+inherits = "dev"
+opt-level = 1
+debug = 1
+
+# QuickJS 是 C 代码，未优化时互动页面动画每帧要几十毫秒；开发构建也单独优化它。
+[profile.dev.package.rquickjs-sys]
+opt-level = 2

@@ -1,0 +1,8 @@
+/data/
+/mochi-sync-server
+/mochi-sync-server.exe
+/inkcove-sync-server
+/inkcove-sync-server.exe
+*.db
+*.db-wal
+*.db-shm

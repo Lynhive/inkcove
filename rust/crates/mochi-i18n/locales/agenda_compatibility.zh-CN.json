@@ -1,0 +1,12 @@
+{
+  "ui.agenda.compatibility.banner": "只读保护 · 部分日程数据需要更新版本才能编辑。",
+  "ui.agenda.compatibility.details": "查看详情",
+  "ui.agenda.compatibility.close": "返回日程",
+  "ui.agenda.compatibility.title": "日程只读详情",
+  "ui.agenda.compatibility.known_record": "记录详情 · 此文件已暂停编辑",
+  "ui.agenda.compatibility.unsupported": "包含不支持数据的记录（%{count}）",
+  "ui.agenda.compatibility.empty": "已支持的记录仍可正常查看。为保留原始文件，当前已暂停编辑。",
+  "ui.agenda.compatibility.reason": "暂停编辑的原因",
+  "ui.agenda.compatibility.raw": "原始记录",
+  "ui.agenda.compatibility.raw_document": "完整原始日程文件"
+}

@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 3,
+  "id": "example.reading-board",
+  "name": "阅读看板",
+  "version": "1.0.0",
+  "description": "右侧栏与导航页面中的阅读清单：演示声明式视图、按钮与列表交互、私有存储、自定义事件和插件间调用。",
+  "author": "Inkcove",
+  "main": "main.js",
+  "exports": ["unreadCount"],
+  "permissions": ["plugin-storage", "workspace-read"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.reading-board.addActive",
+        "title": "示例：把当前文档加入阅读看板",
+        "category": "示例插件"
+      },
+      {
+        "id": "example.reading-board.open",
+        "title": "示例：打开阅读看板",
+        "category": "示例插件"
+      }
+    ],
+    "views": [
+      { "id": "board", "slot": "right-sidebar", "title": "阅读看板" },
+      { "id": "overview", "slot": "navigation", "title": "阅读统计", "icon": "BookOpen" }
+    ]
+  }
+}

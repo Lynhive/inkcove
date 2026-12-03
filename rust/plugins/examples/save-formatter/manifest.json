@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 3,
+  "id": "example.save-formatter",
+  "name": "保存时整理格式",
+  "version": "1.0.0",
+  "description": "拦截 document.willSave：去掉行尾空白、统一结尾换行、规范中英文之间的空格。",
+  "author": "Inkcove",
+  "main": "main.js",
+  "exports": ["format"],
+  "activationEvents": ["onHook:document.willSave"],
+  "permissions": ["workspace-write"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.save-formatter.toggle",
+        "title": "示例：开关保存时整理格式",
+        "category": "示例插件"
+      }
+    ],
+    "configuration": [
+      { "key": "enabled", "type": "boolean", "default": true, "title": "启用" },
+      { "key": "trimTrailingWhitespace", "type": "boolean", "default": true, "title": "去掉行尾空白" },
+      { "key": "finalNewline", "type": "boolean", "default": true, "title": "文件以换行结尾" },
+      { "key": "cjkSpacing", "type": "boolean", "default": false, "title": "中英文之间加空格" }
+    ]
+  }
+}

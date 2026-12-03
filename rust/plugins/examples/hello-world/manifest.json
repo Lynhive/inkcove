@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 3,
+  "id": "example.hello-world",
+  "name": "你好，Inkcove",
+  "version": "1.0.0",
+  "description": "最小的代码插件：一个命令、一个快捷键和一项配置。",
+  "author": "Inkcove",
+  "main": "main.js",
+  "engines": { "inkcove": ">=1.4.0" },
+  "permissions": [],
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.hello-world.greet",
+        "title": "示例：打个招呼",
+        "category": "示例插件",
+        "description": "显示一条问候提示"
+      }
+    ],
+    "keybindings": [
+      { "command": "example.hello-world.greet", "key": "Ctrl+Alt+H" }
+    ],
+    "configuration": [
+      {
+        "key": "greeting",
+        "type": "string",
+        "default": "你好",
+        "title": "问候语"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "files": {},
+  "cases": [
+    { "name": "搜索", "service": "search/snippets", "payload": { "query": "表格", "limit": 5 }, "expect": [{ "title": "Markdown 表格" }] },
+    { "name": "格式化 CSV", "service": "formatter/csv", "payload": { "path": "a.csv", "content": "a,bb\nccc,d\n" }, "expect": "a  , bb\nccc, d\n" },
+    { "name": "预览 CSV", "service": "preview/csv", "payload": { "path": "表/a.csv", "content": "名,数\n甲,1\n" }, "expectContains": "1 行 · 2 列" },
+    { "name": "工作流节点", "service": "workflow.node/word-count", "payload": { "input": "Inkcove 笔记\n\n第二段", "config": {}, "runId": "t" }, "expect": { "words": 6, "paragraphs": 2 } },
+    { "name": "节点校验", "service": "workflow.node/word-count", "payload": { "input": "短", "config": { "minWords": 5 }, "runId": "t" }, "expectError": "少于" },
+    { "name": "搜索别名", "filter": "search.willQuery", "payload": { "query": "md", "scope": "workspace" }, "expect": { "query": "Markdown" } },
+    { "name": "保存前去掉行尾空格", "filter": "document.willSave", "payload": { "path": "a.md", "content": "a  \nb\t\n" }, "expect": { "content": "a\nb\n" } }
+  ]
+}

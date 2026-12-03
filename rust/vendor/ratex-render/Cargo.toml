@@ -1,0 +1,25 @@
+[package]
+name = "ratex-render"
+version = "0.1.14"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/erweixin/RaTeX"
+description = "Raster and image rendering for RaTeX math typesetting"
+
+[features]
+embed-fonts = ["dep:ratex-katex-fonts", "ratex-font-loader/embed-fonts"]
+
+[dependencies]
+ab_glyph = "0.2"
+ratex-font = "=0.1.14"
+ratex-font-loader = "=0.1.14"
+ratex-katex-fonts = { version = "=0.1.14", optional = true }
+ratex-types = "=0.1.14"
+ratex-unicode-font = "=0.1.14"
+tiny-skia = "0.11"
+ttf-parser = "0.25"
+
+[dev-dependencies]
+# Pixel fixtures must also resolve the renderer's required base font when the
+# crate is tested on its own, without mochi-app's embed-fonts feature.
+ratex-font-loader = { version = "=0.1.14", features = ["embed-fonts"] }

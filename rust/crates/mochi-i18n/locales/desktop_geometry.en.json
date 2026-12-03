@@ -1,0 +1,5 @@
+{
+  "desktop.config.position": "Card coordinates must be between -100000 and 100000",
+  "desktop.display.placement": "Choose a monitor workAreaPx. Multiply width/height by that monitor's scale when comparing with physical work-area bounds. Negative x/y are valid. Native windows are clamped to the nearest available monitor. If scale or display data is unavailable, ask for the display and placement preference instead of claiming detection.",
+  "ui.desktop_cards.geometry.invalid_value": "%{field} must be an integer between %{min} and %{max}"
+}
