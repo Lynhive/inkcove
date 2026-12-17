@@ -143,25 +143,32 @@ mod tests {
 
     #[test]
     fn positional_file_arguments_resolve_against_cwd_and_disable_deferred_autostart() {
-        let cwd = Path::new(r"D:\桌面\测试目录");
+        let cwd = if cfg!(windows) {
+            PathBuf::from(r"D:\桌面\测试目录")
+        } else {
+            PathBuf::from("/桌面/测试目录")
+        };
+        let absolute = if cfg!(windows) {
+            PathBuf::from(r"C:\任意路径\二进制 文件.bin")
+        } else {
+            PathBuf::from("/任意路径/二进制 文件.bin")
+        };
         let parsed = Launch::parse_with_cwd(
             [
                 "相对笔记.txt".into(),
-                r"C:\任意路径\二进制 文件.bin".into(),
+                absolute.to_string_lossy().into_owned().into(),
                 "inkcove://agenda".into(),
                 "--unknown-flag".into(),
             ],
-            Some(cwd),
+            Some(&cwd),
         );
         assert_eq!(
             parsed.files,
-            vec![
-                cwd.join("相对笔记.txt"),
-                PathBuf::from(r"C:\任意路径\二进制 文件.bin"),
-            ]
+            vec![cwd.join("相对笔记.txt"), absolute]
         );
         assert!(
-            !Launch::parse(["--autostart".into(), r"D:\a.txt".into()]).defer_workspace(),
+            !Launch::parse(["--autostart".into(), cwd.join("a.txt").into_os_string()])
+                .defer_workspace(),
             "startup with explicit file argument must not stay hidden in deferred autostart"
         );
     }

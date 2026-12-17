@@ -1,0 +1,36 @@
+[package]
+name = "inkcove-render"
+description = "Inkcove 的 Linux headless Markdown 渲染管线（排版层 + Skia CPU 光栅后端）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "inkcove-render"
+path = "src/main.rs"
+
+# 本 crate 的测试全部放在 `tests/`；lib 只是 re-export shim。
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+mochi-core = { path = "../mochi-core" }
+mochi-blocks = { path = "../mochi-blocks" }
+mochi-i18n = { path = "../mochi-i18n" }
+mochi-app = { path = "../mochi-app" }
+ratex-parser = "=0.1.14"
+ratex-layout = "=0.1.14"
+ratex-types = "=0.1.14"
+ratex-render = { version = "=0.1.14", features = ["embed-fonts"] }
+# examples/replay_smoke.rs 直接构造/校验 Skia 图片；后端实现已在 mochi-app。
+skia-safe = "0.159"
+
+[dev-dependencies]
+tempfile = "3"

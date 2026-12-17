@@ -13,6 +13,7 @@ mod document_paint;
 mod document_progress;
 mod home_pane;
 mod keyboard;
+pub mod vk;
 mod outline_colors;
 mod progressive_loading;
 mod script_buttons;

@@ -49,6 +49,8 @@ fn model<'a>(
         active_plugin: None,
         selected_library: Some(0),
         hidden_libraries: HashSet::new(),
+        hover: None,
+        disabled: &[],
     }
 }
 

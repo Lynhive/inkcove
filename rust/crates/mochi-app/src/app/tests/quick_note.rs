@@ -47,6 +47,8 @@ fn prepare_navigation_hit(app: &mut App) -> Rect {
         active_plugin: None,
         selected_library: None,
         hidden_libraries: Default::default(),
+        hover: None,
+        disabled: &[],
     };
     let area = Rect::new(0.0, 0.0, 280.0, 800.0);
     app.nav_layout = navigation::layout(&model, area, 0.0);

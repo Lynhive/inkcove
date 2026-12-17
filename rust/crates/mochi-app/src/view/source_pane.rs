@@ -207,25 +207,22 @@ impl SourcePane {
         shift: bool,
         ctrl: bool,
     ) -> KeyOutcome {
-        use windows::Win32::UI::Input::KeyboardAndMouse::{
-            VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB,
-            VK_UP,
-        };
+        use crate::view::vk::{VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB, VK_UP};
         let style = theme::EDIT_STYLE;
 
         match key {
-            k if k == VK_LEFT.0 => {
+            k if k == VK_LEFT => {
                 buffer.move_left(shift);
                 self.remember_cursor(buffer, editor::CaretAffinity::Downstream);
                 KeyOutcome::MOVED
             }
-            k if k == VK_RIGHT.0 => {
+            k if k == VK_RIGHT => {
                 buffer.move_right(shift);
                 self.remember_cursor(buffer, editor::CaretAffinity::Upstream);
                 KeyOutcome::MOVED
             }
-            k if k == VK_UP.0 || k == VK_DOWN.0 => {
-                let delta = if k == VK_UP.0 { -1 } else { 1 };
+            k if k == VK_UP || k == VK_DOWN => {
+                let delta = if k == VK_UP { -1 } else { 1 };
                 let (next, affinity) = self.layout.move_vertical_with_affinity(
                     buffer.cursor(),
                     self.caret_affinity(buffer),
@@ -237,7 +234,7 @@ impl SourcePane {
                 self.remember_cursor(buffer, affinity);
                 KeyOutcome::MOVED_VERTICALLY
             }
-            k if k == VK_HOME.0 => {
+            k if k == VK_HOME => {
                 let (line, _) = self.layout.locate_with_affinity(
                     buffer.cursor(),
                     self.caret_affinity(buffer),
@@ -248,7 +245,7 @@ impl SourcePane {
                 self.remember_cursor(buffer, editor::CaretAffinity::Downstream);
                 KeyOutcome::MOVED
             }
-            k if k == VK_END.0 => {
+            k if k == VK_END => {
                 let (line, _) = self.layout.locate_with_affinity(
                     buffer.cursor(),
                     self.caret_affinity(buffer),
@@ -259,19 +256,19 @@ impl SourcePane {
                 self.remember_cursor(buffer, editor::CaretAffinity::Upstream);
                 KeyOutcome::MOVED
             }
-            k if k == VK_BACK.0 => {
+            k if k == VK_BACK => {
                 buffer.delete_backward();
                 KeyOutcome::EDITED
             }
-            k if k == VK_DELETE.0 => {
+            k if k == VK_DELETE => {
                 buffer.delete_forward();
                 KeyOutcome::EDITED
             }
-            k if k == VK_RETURN.0 => {
+            k if k == VK_RETURN => {
                 buffer.insert("\n");
                 KeyOutcome::EDITED
             }
-            k if k == VK_TAB.0 => {
+            k if k == VK_TAB => {
                 buffer.indent_lines(None, shift);
                 KeyOutcome::EDITED
             }

@@ -89,6 +89,8 @@ impl App {
             active_plugin,
             selected_library: selected,
             hidden_libraries: self.hidden_library_indices(),
+            hover: None,
+            disabled: &[],
         };
         let styles = crate::ui::tree_preferences::Styles::read();
         let library_appearances = self

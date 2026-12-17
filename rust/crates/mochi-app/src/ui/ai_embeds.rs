@@ -238,6 +238,18 @@ impl Pool {
             })
     }
 
+    /// C-009 #33 证据：查看当前池里的生成式组件（只读句柄，状态共享）。
+    pub fn widgets(&self) -> Vec<generative_ui::WidgetHandle> {
+        self.entries
+            .borrow()
+            .iter()
+            .filter_map(|entry| match &entry.kind {
+                EntryKind::Widget(widget) => Some(widget.clone()),
+                EntryKind::Html(_) => None,
+            })
+            .collect()
+    }
+
     /// 绘制演示，并记录它本帧的位置。`clip` 是消息列表的可见区域。
     pub fn paint(
         &self,

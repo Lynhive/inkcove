@@ -172,6 +172,10 @@ pub struct NavModel<'a> {
     pub active_plugin: Option<usize>,
     pub selected_library: Option<usize>,
     pub hidden_libraries: HashSet<usize>,
+    /// C-008：悬停的命中（画 hover 底色；只改画面，不触发动作）。
+    pub hover: Option<NavHit>,
+    /// C-008：没有页面 / 做不了的入口 → 置灰（不可点）。
+    pub disabled: &'a [NavItem],
 }
 
 /// 可选的文件树外观投影；只用于绘制，不持有或持久化设置。
@@ -636,11 +640,22 @@ pub fn paint_with_library_appearances(
     let sa = lay.scroll_area;
     list.push_clip(sa);
     for (r, hit) in &lay.entries {
+        let hovered = model.hover == Some(*hit);
+        if hovered {
+            list.rounded_rect(*r, radius, p.surface_muted);
+        }
         match hit {
             NavHit::Item(item) => {
                 let active = model.active_item == Some(*item);
-                let color = if active { p.accent_text() } else { p.muted };
-                if active {
+                let disabled = model.disabled.contains(item);
+                let color = if disabled {
+                    theme::mix(p.muted, bg, 0.55)
+                } else if active {
+                    p.accent_text()
+                } else {
+                    p.muted
+                };
+                if active && !disabled {
                     list.rounded_rect(*r, radius, p.selection_background_on(bg));
                 }
                 let badge = match *item {
@@ -1036,5 +1051,5 @@ pub fn paint_with_library_appearances(
     list.pop_clip();
 }
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests;

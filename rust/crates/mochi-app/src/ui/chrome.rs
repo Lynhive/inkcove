@@ -8,6 +8,134 @@ use super::theme::{self, Palette};
 /// 不可见点击区向相邻面板略微外扩，确保边界处可直接拖拽调宽。
 const RESIZE_HIT_WIDTH: f32 = 8.0;
 
+/// C-010 #46：编辑器列至少要剩下这么多；不能为了任何一侧的偏好把它挤没。
+pub const MIN_EDITOR_WIDTH: f32 = 300.0;
+/// 工作区侧栏允许用户拖到的宽度范围（与既有拖柄一致）。
+pub const SIDEBAR_MIN_WIDTH: f32 = 180.0;
+pub const SIDEBAR_MAX_WIDTH: f32 = 600.0;
+const MIN_DOCKED_INSPECTOR_WIDTH: f32 = 320.0;
+
+/// 一次布局投影得到的有效宽度。用户偏好仍在 [`ChromeState`]，这里只算本次
+/// 实际绘制与命中的值；不能拿它回写偏好。
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct ChromeWidths {
+    pub navigation_collapsed: bool,
+    pub navigation: f32,
+    pub sidebar_visible: bool,
+    pub sidebar: f32,
+    pub right_sidebar_visible: bool,
+    pub right_sidebar: f32,
+    pub editor: f32,
+    pub agenda_responsive_compact_navigation: bool,
+}
+
+/// C-010 #46：所有栏宽的单一预算。普通布局先保编辑器的 300，再按
+/// 导航 → 工作区侧栏 → 右栏分配；空间不够时普通布局先退出右栏，再退出
+/// 工作区侧栏。停靠议程检查器保留它原来的优先级（先紧凑导航、必要时
+/// 隐藏侧栏），不套普通布局的右栏下限。
+pub(crate) fn solve_widths(state: &ChromeState, viewport_width: f32) -> ChromeWidths {
+    let width = viewport_width.max(0.0);
+    if width < MIN_EDITOR_WIDTH {
+        return ChromeWidths {
+            navigation_collapsed: state.navigation_collapsed,
+            navigation: 0.0,
+            sidebar_visible: false,
+            sidebar: 0.0,
+            right_sidebar_visible: false,
+            right_sidebar: 0.0,
+            editor: width,
+            agenda_responsive_compact_navigation: false,
+        };
+    }
+
+    let layout = configured_layout();
+    let tokens = theme::tokens();
+    let requested_sidebar = state.sidebar_visible && !state.view.hides_left_panel();
+    let requested_right = state.right_sidebar_visible();
+    let desired_sidebar = state
+        .sidebar_width
+        .clamp(SIDEBAR_MIN_WIDTH, SIDEBAR_MAX_WIDTH);
+    let desired_right = tokens
+        .clamps
+        .ai_panel(state.ai_panel_width, width);
+
+    // 旧特例的参数化分支：保留原来的顺序和结果。它可以把检查器压到
+    // token 的 ai_panel_min 以下，这是既有行为，不拿来套普通布局的右栏下限。
+    if state.agenda_panel_docked && state.right_panel == RightPanel::AgendaInspector {
+        let expanded_navigation = tokens.clamps.navigation(state.navigation_width);
+        let preferred_sidebar = if requested_sidebar {
+            state.sidebar_width
+        } else {
+            0.0
+        };
+        let compact = expanded_navigation
+            + preferred_sidebar
+            + desired_right
+            + MIN_EDITOR_WIDTH
+            > width;
+        let navigation_collapsed = state.navigation_collapsed || compact;
+        let navigation = if compact {
+            layout.navigation_collapsed_width
+        } else {
+            state.navigation_effective_width()
+        };
+
+        let sidebar_visible = requested_sidebar
+            && width - navigation - preferred_sidebar - MIN_EDITOR_WIDTH
+                >= MIN_DOCKED_INSPECTOR_WIDTH;
+        let sidebar = if sidebar_visible { desired_sidebar } else { 0.0 };
+        let available_for_right =
+            (width - navigation - sidebar - MIN_EDITOR_WIDTH).max(0.0);
+        let right_sidebar = desired_right.min(available_for_right);
+        let right_sidebar_visible = requested_right && right_sidebar > 0.0;
+        let editor = (width - navigation - sidebar - right_sidebar).max(0.0);
+        return ChromeWidths {
+            navigation_collapsed,
+            navigation,
+            sidebar_visible,
+            sidebar,
+            right_sidebar_visible,
+            right_sidebar: if right_sidebar_visible { right_sidebar } else { 0.0 },
+            editor,
+            agenda_responsive_compact_navigation: compact,
+        };
+    }
+
+    // 普通布局：硬预算先给编辑器，导航随后；侧栏只有放得下自己的最小宽
+    // 才出现，右栏最后分剩余（所以它先于工作区侧栏退出）。
+    let navigation_collapsed = state.navigation_collapsed;
+    let navigation = state
+        .navigation_effective_width()
+        .min(width - MIN_EDITOR_WIDTH)
+        .max(0.0);
+    let sidebar_visible = requested_sidebar
+        && width - navigation - MIN_EDITOR_WIDTH >= SIDEBAR_MIN_WIDTH;
+    let sidebar = if sidebar_visible {
+        desired_sidebar.min(width - navigation - MIN_EDITOR_WIDTH)
+    } else {
+        0.0
+    };
+    let right_sidebar_visible = requested_right
+        && width - navigation - sidebar - MIN_EDITOR_WIDTH
+            >= tokens.clamps.ai_panel_min;
+    let right_sidebar = if right_sidebar_visible {
+        desired_right.min(width - navigation - sidebar - MIN_EDITOR_WIDTH)
+    } else {
+        0.0
+    };
+    let editor = width - navigation - sidebar - right_sidebar;
+    ChromeWidths {
+        navigation_collapsed,
+        navigation,
+        sidebar_visible,
+        sidebar,
+        right_sidebar_visible,
+        right_sidebar,
+        editor,
+        agenda_responsive_compact_navigation: false,
+    }
+}
+
 /// The same configured shell dimensions feed both layout and native caption geometry.
 /// Keep this as a fresh copy so changing a setting affects the next frame immediately.
 pub fn configured_layout() -> theme::Layout {
@@ -210,6 +338,8 @@ pub struct ChromeState {
     pub right_panel: RightPanel,
     /// Right-sidebar panel button currently under the pointer.
     pub right_toolbar_hover: Option<RightPanel>,
+    /// C-008：没有 macOS 页面、置灰的右栏工具条按钮（不可点、不亮 hover）。
+    pub disabled_right_panels: Vec<RightPanel>,
     /// PDF 标注按钮只在当前文件是 PDF 时出现。
     pub active_file_is_pdf: bool,
     /// 多维表格单元格编辑面板只在当前激活文件是 `.mcb` 时出现。
@@ -242,6 +372,7 @@ impl Default for ChromeState {
             agenda_panel_docked: false,
             right_panel: RightPanel::Outline,
             right_toolbar_hover: None,
+            disabled_right_panels: Vec::new(),
             active_file_is_pdf: false,
             active_file_is_base: false,
             main_file_open: false,
@@ -357,70 +488,15 @@ impl Chrome {
         let l = configured_layout();
         let handle_w = l.resize_handle_width;
 
-        // A docked schedule inspector is a persistent part of the workspace, so
-        // reserve useful width for both it and the main view. On narrow windows,
-        // compact the navigation rail first, then hide the schedule category
-        // sidebar only when keeping it would force the inspector below a usable
-        // width. These are layout projections only; saved widths/visibility stay
-        // untouched in `ChromeState`.
-        const MIN_DOCKED_MAIN_WIDTH: f32 = 300.0;
-        const MIN_DOCKED_INSPECTOR_WIDTH: f32 = 320.0;
-        // The host derives docking from the visible main view before projecting split panes.
-        let docked_agenda_inspector =
-            state.agenda_panel_docked && state.right_panel == RightPanel::AgendaInspector;
-        let desired_right_sidebar_width = theme::tokens()
-            .clamps
-            .ai_panel(state.ai_panel_width, viewport.width());
-        let mut navigation_collapsed = state.navigation_collapsed;
-        let mut navigation_width = state.navigation_effective_width();
-        let mut sidebar_visible = state.sidebar_visible && !state.view.hides_left_panel();
-        let mut right_sidebar_width = desired_right_sidebar_width;
-        let mut agenda_responsive_compact_navigation = false;
-
-        if docked_agenda_inspector {
-            // Decide against the expanded preference so a narrow window can
-            // temporarily compact even when the user normally keeps navigation
-            // expanded. The saved value is never changed here.
-            let expanded_navigation_width =
-                theme::tokens().clamps.navigation(state.navigation_width);
-            let preferred_sidebar_width = if sidebar_visible {
-                state.sidebar_width
-            } else {
-                0.0
-            };
-            agenda_responsive_compact_navigation = expanded_navigation_width
-                + preferred_sidebar_width
-                + desired_right_sidebar_width
-                + MIN_DOCKED_MAIN_WIDTH
-                > viewport.width();
-            if agenda_responsive_compact_navigation {
-                navigation_collapsed = true;
-                navigation_width = l.navigation_collapsed_width;
-            }
-
-            let sidebar_width = if sidebar_visible {
-                state.sidebar_width
-            } else {
-                0.0
-            };
-            let available_with_sidebar =
-                viewport.width() - navigation_width - sidebar_width - MIN_DOCKED_MAIN_WIDTH;
-            if sidebar_visible && available_with_sidebar < MIN_DOCKED_INSPECTOR_WIDTH {
-                sidebar_visible = false;
-            }
-
-            let effective_sidebar_width = if sidebar_visible {
-                state.sidebar_width
-            } else {
-                0.0
-            };
-            let available_right_sidebar_width = (viewport.width()
-                - navigation_width
-                - effective_sidebar_width
-                - MIN_DOCKED_MAIN_WIDTH)
-                .max(0.0);
-            right_sidebar_width = desired_right_sidebar_width.min(available_right_sidebar_width);
-        }
+        // C-010 #46：绘制、命中和拖柄读同一份有效宽度；偏好不被求解器改写。
+        let solved = solve_widths(state, viewport.width());
+        let navigation_collapsed = solved.navigation_collapsed;
+        let navigation_width = solved.navigation;
+        let sidebar_visible = solved.sidebar_visible;
+        let sidebar_width = solved.sidebar;
+        let right_sidebar_width = solved.right_sidebar;
+        let agenda_responsive_compact_navigation =
+            solved.agenda_responsive_compact_navigation;
 
         let mut tree = Tree::new(Style::column());
 
@@ -644,7 +720,7 @@ impl Chrome {
         let sidebar = tree.add(
             body,
             NodeKey::Sidebar,
-            Style::column().w(Size::Fixed(state.sidebar_width)),
+            Style::column().w(Size::Fixed(sidebar_width)),
         );
         // 侧栏的拖动手柄是可见的 4px 灰条，
         // 不像另外两条手柄那样透明
@@ -696,7 +772,7 @@ impl Chrome {
             Style::column().w(Size::Fixed(right_sidebar_width)),
         );
         tree.set_hidden(status_bar, state.view.is_standalone());
-        tree.set_hidden(right_sidebar, !state.right_sidebar_visible());
+        tree.set_hidden(right_sidebar, !solved.right_sidebar_visible);
         let right_sidebar_resize = tree.add(
             right_sidebar,
             NodeKey::RightSidebarResize,
@@ -981,8 +1057,9 @@ impl Chrome {
         for (panel, r) in self.toolbar_button_rects(state) {
             let button = r.width();
             let active = panel == state.right_panel;
-            let hovered = Some(panel) == state.right_toolbar_hover;
-            if active {
+            let disabled = state.disabled_right_panels.contains(&panel);
+            let hovered = Some(panel) == state.right_toolbar_hover && !disabled;
+            if active && !disabled {
                 list.rounded_rect(
                     r,
                     theme::RADIUS_CONTROL,
@@ -1009,7 +1086,9 @@ impl Chrome {
                 r,
                 icon,
                 16.0_f32.min(button * 0.55),
-                if active {
+                if disabled {
+                    theme::mix(p.muted, p.background, 0.55)
+                } else if active {
                     p.accent
                 } else if hovered {
                     p.foreground
@@ -1096,5 +1175,7 @@ impl Chrome {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests;
+#[cfg(test)]
+mod width_tests;

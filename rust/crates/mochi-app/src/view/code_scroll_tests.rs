@@ -152,7 +152,7 @@ fn end_reveals_the_row_end_and_keeps_the_caret_visible_at_the_viewport_edge() {
 
     let outcome = pane.handle_key(
         &mut buffer,
-        windows::Win32::UI::Input::KeyboardAndMouse::VK_END.0,
+        crate::view::vk::VK_END,
         false,
         false,
     );

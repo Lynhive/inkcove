@@ -23,7 +23,7 @@ use std::sync::Arc;
 use serde::Deserialize;
 
 pub use layout::Control;
-use layout::PageLayout;
+use layout::{Item, PageLayout};
 use page::PageNode;
 pub use runtime::{ConsoleLine, Halt, Level};
 use runtime::{HostFns, Runtime};
@@ -471,6 +471,38 @@ impl State {
         (entries, body, inner.content_height())
     }
 
+    /// C-009 #37：当前画面里可见的文字段及屏幕矩形，供独立互动页 ⌘F 定位。
+    /// 顺序就是绘制顺序；滚动后只返回与 body 相交的可见段。
+    pub fn text_runs(&self, area: Rect) -> Vec<(Rect, String)> {
+        let mut inner = self.inner.borrow_mut();
+        inner.prepare(area, None);
+        let body = inner.frame.body;
+        let (ox, oy) = inner.origin();
+        let mut out = Vec::new();
+        for item in &inner.layout.items {
+            let (rect, text) = match item {
+                Item::Run { rect, text, .. }
+                | Item::Chip { rect, text, .. }
+                | Item::Field { rect, text } => (*rect, text.clone()),
+                Item::Button { rect, label, .. } => (*rect, label.clone()),
+                Item::Select { rect, label, .. } => (*rect, label.clone()),
+                Item::Placeholder { rect, label } => (*rect, label.clone()),
+                _ => continue,
+            };
+            let screen = Rect::new(
+                rect.left + ox,
+                rect.top + oy,
+                rect.right + ox,
+                rect.bottom + oy,
+            )
+            .intersect(&body);
+            if !screen.is_empty() && !text.is_empty() {
+                out.push((screen, text));
+            }
+        }
+        out
+    }
+
     pub fn paint(&self, list: &mut DrawList, area: Rect, hover: Option<Hit>, p: &Palette) {
         let mut inner = self.inner.borrow_mut();
         inner.prepare(area, Some(super::theme::is_dark(p)));
@@ -510,6 +542,11 @@ impl State {
         let mut inner = self.inner.borrow_mut();
         let max = ScrollState::new(inner.content_height(), inner.frame.body.height()).max_offset();
         inner.scroll = ScrollState::from_max(max).clamp(inner.scroll - notches * WHEEL_STEP);
+    }
+
+    /// 当前页面内的滚动偏移（pt）。C-006：演示里滚轮是否真的滚了互动块。
+    pub fn scroll_offset(&self) -> f32 {
+        self.inner.borrow().scroll
     }
 
     /// 按下左键。返回是否需要重绘；`OpenExternal` 由调用方处理。

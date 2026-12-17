@@ -800,8 +800,7 @@ fn typing_and_backspace_round_trip() {
     f.char('a');
     f.char('中');
     assert_eq!(f.text(), "a中");
-    use windows::Win32::UI::Input::KeyboardAndMouse::VK_BACK;
-    assert_eq!(f.key(VK_BACK.0, false, false), FieldKey::Edited);
+    assert_eq!(f.key(crate::view::vk::VK_BACK, false, false), FieldKey::Edited);
     assert_eq!(f.text(), "a");
 }
 
@@ -810,9 +809,8 @@ fn control_characters_are_rejected_but_enter_and_escape_are_reported() {
     let mut f = TextField::new("");
     assert!(!f.char('\u{8}'));
     assert!(!f.char('\r'));
-    use windows::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_RETURN};
-    assert_eq!(f.key(VK_RETURN.0, false, false), FieldKey::Submit);
-    assert_eq!(f.key(VK_ESCAPE.0, false, false), FieldKey::Cancel);
+    assert_eq!(f.key(crate::view::vk::VK_RETURN, false, false), FieldKey::Submit);
+    assert_eq!(f.key(crate::view::vk::VK_ESCAPE, false, false), FieldKey::Cancel);
     assert_eq!(f.text(), "");
 }
 

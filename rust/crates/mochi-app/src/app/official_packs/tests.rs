@@ -144,7 +144,9 @@ fn empty_pack_configuration_keeps_mainline_navigation_and_panels() {
         active_plugin: None,
         selected_library: None,
         hidden_libraries: HashSet::new(),
-    };
+        hover: None,
+        disabled: &[],
+    }
     let nav_layout = navigation::layout(&nav_model, Rect::from_size(0.0, 0.0, 220.0, 760.0), 0.0);
     for item in [
         NavItem::Home,

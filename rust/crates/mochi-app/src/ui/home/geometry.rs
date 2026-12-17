@@ -78,6 +78,16 @@ pub(super) fn layout_at(
 }
 
 impl Layout {
+    /// C-008：所有可点 block 的 (action, 屏幕矩形)（scroll 已计入）。
+    pub fn action_rects(&self, scroll: f32) -> Vec<(Action, Rect)> {
+        self.blocks
+            .iter()
+            .filter_map(|block| {
+                block_action(block).map(|action| (action, shift(block_rect(block), -scroll)))
+            })
+            .collect()
+    }
+
     /// 返回滚动后视口中的首页入口。
     pub fn hit(&self, x: f32, y: f32, scroll: f32) -> Option<Action> {
         if let Some(i) = self.hit_index(x, y, scroll) {

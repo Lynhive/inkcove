@@ -280,9 +280,10 @@ fn standalone_images_become_image_blocks_sized_from_the_probe() {
         IMAGE_PLACEHOLDER_HEIGHT
     );
     // 相对路径按文档目录解析，URL 原样
+    let image_base = std::path::Path::new("ws").join("笔记");
     assert_eq!(
-        resolve_image_src("./a%20b.png", Some(std::path::Path::new(r"D:\ws\笔记"))),
-        r"D:\ws\笔记\a b.png"
+        std::path::Path::new(&resolve_image_src("./a%20b.png", Some(&image_base))),
+        image_base.join("a b.png")
     );
     assert_eq!(
         resolve_image_src("https://x/y.png", Some(std::path::Path::new(r"D:\ws"))),

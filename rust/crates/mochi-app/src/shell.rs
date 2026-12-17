@@ -81,20 +81,8 @@ fn native_path_is_same_or_under(path: &Path, parent: &Path) -> bool {
     path == parent || path.starts_with(parent)
 }
 
-/// 扁平化后的一行。渲染层只认这个，不认树。
-#[derive(Debug, Clone, PartialEq)]
-pub struct Row {
-    pub name: String,
-    pub path: PathBuf,
-    pub depth: usize,
-    pub is_dir: bool,
-    /// 映射文件夹是挂载在知识库目录中的虚拟入口，不能参与物理文件移动。
-    pub is_mapped_folder: bool,
-    /// 目录或挂载了子文档的文档是否已展开。
-    pub expanded: bool,
-    /// 目录或文档是否包含子项，用于决定是否绘制折叠三角。
-    pub has_children: bool,
-}
+/// 扁平化后的一行（可移植定义在 `ui::tree_row`，渲染层不依赖 `shell`）。
+pub use crate::ui::tree_row::Row;
 
 pub struct Shell {
     favorites: Option<mochi_core::favorites::Favorites>,

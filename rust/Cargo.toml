@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/mochi-platform", "crates/mochi-core", "crates/mochi-app", "crates/mochi-blocks", "crates/mochi-installer", "crates/mochi-i18n", "crates/mochi-sync", "crates/mochi-plugin-host", "crates/mochi-ui-kit", "crates/inkcove-surface-pack", "vendor/ratex-render"]
+members = ["crates/mochi-platform", "crates/mochi-core", "crates/mochi-app", "crates/mochi-blocks", "crates/mochi-installer", "crates/mochi-i18n", "crates/mochi-sync", "crates/mochi-plugin-host", "crates/mochi-ui-kit", "crates/inkcove-surface-pack", "crates/inkcove-render", "vendor/ratex-render"]
 
 [workspace.package]
 version = "1.5.0"

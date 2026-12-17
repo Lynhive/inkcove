@@ -296,31 +296,47 @@ fn table_cell_images_ignore_comments_and_inline_code() {
 }
 #[test]
 fn local_image_resolution_is_lexical_and_preserves_uri_payloads() {
-    use std::path::Path;
-    let base = Path::new(r"D:\notes\drafts");
+    use std::path::{Path, PathBuf};
+    let base = if cfg!(windows) {
+        PathBuf::from(r"D:\notes\drafts")
+    } else {
+        PathBuf::from("/notes/drafts")
+    };
+    let base = base.as_path();
+    let parent = base.parent().unwrap();
+    let file_url_expected = if cfg!(windows) {
+        PathBuf::from(r"D:\assets\icon.ico")
+    } else {
+        PathBuf::from("/D:/assets/icon.ico")
+    };
     for (target, expected) in [
         (
             "public/logo.svg#gh-dark-mode-only",
-            r"D:\notes\drafts\public\logo.svg",
+            base.join("public").join("logo.svg"),
         ),
-        ("./docs/shot.png?raw=true", r"D:\notes\drafts\docs\shot.png"),
+        ("./docs/shot.png?raw=true", base.join("docs").join("shot.png")),
         (
             "../assets/unused/../a%20b.webp?v=2#center",
-            r"D:\notes\assets\a b.webp",
+            parent.join("assets").join("a b.webp"),
         ),
-        ("a%23b.png#fragment", r"D:\notes\drafts\a#b.png"),
+        ("a%23b.png#fragment", base.join("a#b.png")),
+        ("file:///D:/assets/icon.ico?raw=true#here", file_url_expected),
         (
-            "file:///D:/assets/icon.ico?raw=true#here",
-            r"D:\assets\icon.ico",
-        ),
-        (
-            r"C:/pictures/./icons\../logo.svg?raw",
-            r"C:\pictures\logo.svg",
+            "./pictures/./icons/../logo.svg?raw",
+            base.join("pictures").join("logo.svg"),
         ),
     ] {
-        assert_eq!(resolve_image_src(target, Some(base)), expected, "{target}");
+        assert_eq!(
+            Path::new(&resolve_image_src(target, Some(base))),
+            expected,
+            "{target}"
+        );
     }
-    assert_eq!(resolve_image_src("../../a/../b.png", None), r"..\..\b.png");
+    let outside = Path::new("..").join("..").join("b.png");
+    assert_eq!(
+        Path::new(&resolve_image_src("../../a/../b.png", None)),
+        outside
+    );
     for url in [
         "https://img.shields.io/badge/license-MIT?style=flat#badge",
         "HTTP://example.org/a%20b.png?raw=true#hero",

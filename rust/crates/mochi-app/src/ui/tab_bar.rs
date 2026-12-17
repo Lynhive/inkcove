@@ -10,7 +10,7 @@ use super::text;
 use super::theme::{self, Palette};
 use crate::ui::interaction::ScrollState;
 
-#[cfg(debug_assertions)]
+#[cfg(all(debug_assertions, windows))]
 pub mod preview;
 
 /// 标签左右内边距，紧凑模式更窄。

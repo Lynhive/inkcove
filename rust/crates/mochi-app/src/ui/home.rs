@@ -9,7 +9,7 @@ mod formatting;
 mod geometry;
 mod models;
 mod painting;
-#[cfg(debug_assertions)]
+#[cfg(all(debug_assertions, windows))]
 pub mod preview;
 mod sections;
 

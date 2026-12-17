@@ -405,27 +405,24 @@ impl DocPane {
         shift: bool,
         ctrl: bool,
     ) -> KeyOutcome {
-        use windows::Win32::UI::Input::KeyboardAndMouse::{
-            VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT,
-            VK_TAB, VK_UP,
-        };
+        use crate::view::vk::{VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB, VK_UP};
         let min = self.live.min_offset();
         let live_line_source = crate::ui::editor_preferences::current().live_line_source;
-        if key == VK_ESCAPE.0 && !live_line_source && self.live.collapse_atomic_selection(buffer) {
+        if key == VK_ESCAPE && !live_line_source && self.live.collapse_atomic_selection(buffer) {
             return KeyOutcome::MOVED;
         }
-        if !ctrl && [VK_LEFT.0, VK_RIGHT.0, VK_UP.0, VK_DOWN.0].contains(&key) {
+        if !ctrl && [VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN].contains(&key) {
             if let Some(offset) = self.adjacent_page_caret(
                 buffer.cursor(),
-                key == VK_RIGHT.0 || key == VK_DOWN.0,
-                key == VK_UP.0 || key == VK_DOWN.0,
+                key == VK_RIGHT || key == VK_DOWN,
+                key == VK_UP || key == VK_DOWN,
             ) {
                 buffer.set_cursor(offset, shift);
                 return KeyOutcome::MOVED;
             }
         }
         match key {
-            k if k == VK_LEFT.0 => {
+            k if k == VK_LEFT => {
                 if ctrl {
                     self.live.move_word(buffer, false, shift);
                 } else {
@@ -433,7 +430,7 @@ impl DocPane {
                 }
                 KeyOutcome::MOVED
             }
-            k if k == VK_RIGHT.0 => {
+            k if k == VK_RIGHT => {
                 if ctrl {
                     self.live.move_word(buffer, true, shift);
                 } else {
@@ -441,8 +438,8 @@ impl DocPane {
                 }
                 KeyOutcome::MOVED
             }
-            k if k == VK_UP.0 || k == VK_DOWN.0 => {
-                let delta = if k == VK_UP.0 { -1 } else { 1 };
+            k if k == VK_UP || k == VK_DOWN => {
+                let delta = if k == VK_UP { -1 } else { 1 };
                 let next = self
                     .live
                     .move_vertical(buffer.text(), buffer.cursor(), delta, self.desired_x)
@@ -450,17 +447,17 @@ impl DocPane {
                 buffer.set_cursor(next, shift);
                 KeyOutcome::MOVED_VERTICALLY
             }
-            k if k == VK_HOME.0 => {
+            k if k == VK_HOME => {
                 let (start, _) = self.live.line_bounds(buffer.cursor());
                 buffer.set_cursor(if ctrl { min } else { start.max(min) }, shift);
                 KeyOutcome::MOVED
             }
-            k if k == VK_END.0 => {
+            k if k == VK_END => {
                 let (_, end) = self.live.line_bounds(buffer.cursor());
                 buffer.set_cursor(if ctrl { buffer.text().len() } else { end }, shift);
                 KeyOutcome::MOVED
             }
-            k if k == VK_BACK.0 => {
+            k if k == VK_BACK => {
                 if !crate::ui::editor_preferences::current().live_line_source {
                     crate::ui::rich::delete(buffer, true, &self.live.parsed);
                     return KeyOutcome::EDITED;
@@ -470,7 +467,7 @@ impl DocPane {
                 }
                 KeyOutcome::EDITED
             }
-            k if k == VK_DELETE.0 => {
+            k if k == VK_DELETE => {
                 if !crate::ui::editor_preferences::current().live_line_source {
                     crate::ui::rich::delete(buffer, false, &self.live.parsed);
                     return KeyOutcome::EDITED;
@@ -478,7 +475,7 @@ impl DocPane {
                 buffer.delete_forward();
                 KeyOutcome::EDITED
             }
-            k if k == VK_RETURN.0 => {
+            k if k == VK_RETURN => {
                 if live_line_source {
                     buffer.insert("\n");
                 } else if self.live.enter_after_selected_atomic(buffer) {
@@ -488,7 +485,7 @@ impl DocPane {
                 }
                 KeyOutcome::EDITED
             }
-            k if k == VK_TAB.0 => {
+            k if k == VK_TAB => {
                 crate::ui::rich::indent(buffer, shift);
                 KeyOutcome::EDITED
             }
@@ -517,7 +514,7 @@ fn after_line_break(source: &str, end: usize) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use windows::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_RETURN};
+    use crate::view::vk::{VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB, VK_UP};
 
     fn assert_link_glyph_hits(
         source: &str,
@@ -780,7 +777,7 @@ mod tests {
         buffer.set_cursor(start, false);
         buffer.set_cursor(end, true);
 
-        let escaped = pane.handle_key(&mut buffer, VK_ESCAPE.0, false, false);
+        let escaped = pane.handle_key(&mut buffer, VK_ESCAPE, false, false);
         assert!(escaped.handled);
         assert!(!escaped.text_changed);
         assert!(!buffer.has_selection());
@@ -788,7 +785,7 @@ mod tests {
 
         buffer.set_cursor(start, false);
         buffer.set_cursor(end, true);
-        let entered = pane.handle_key(&mut buffer, VK_RETURN.0, false, false);
+        let entered = pane.handle_key(&mut buffer, VK_RETURN, false, false);
         assert!(entered.handled && entered.text_changed);
         assert_eq!(
             buffer.text(),

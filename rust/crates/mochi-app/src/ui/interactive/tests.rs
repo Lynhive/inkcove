@@ -539,6 +539,7 @@ fn dfs_demo_script_heap_stays_small() {
     );
 }
 
+#[cfg(windows)]
 #[test]
 fn viewer_loads_only_marked_html_as_interactive() {
     let dir_dir = tempfile::tempdir().unwrap();

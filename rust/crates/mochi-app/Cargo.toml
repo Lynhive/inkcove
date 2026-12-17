@@ -8,6 +8,10 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[lib]
+name = "mochi_app"
+path = "src/lib.rs"
+
 [[bin]]
 name = "Inkcove"
 path = "src/main.rs"
@@ -34,9 +38,6 @@ serde_json.workspace = true
 chrono.workspace = true
 image-webp = "0.2.4"
 base64 = "=0.23.1"
-windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_System_LibraryLoader", "Win32_System_Com", "Win32_System_Ole", "Win32_System_SystemServices", "Win32_Media_Speech", "Win32_Media_Audio", "Win32_UI_WindowsAndMessaging", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_Controls_Dialogs", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Input_Ime", "Win32_Globalization", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_Graphics_Imaging", "Win32_Graphics_Imaging_D2D", "Data_Pdf", "Storage", "Storage_Streams", "Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Registry", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Media_Ocr", "Graphics_Imaging", "Globalization", "Foundation_Collections", "Win32_System_WinRT"] }
-windows-core = "0.62.2"
-windows-numerics = "0.3.1"
 regex = "1.13.1"
 unicode-segmentation = "=1.13.3"
 scraper = "0.27"
@@ -48,6 +49,26 @@ ratex-types = "=0.1.14"
 ratex-render = { version = "=0.1.14", features = ["embed-fonts"] }
 
 rquickjs = "=0.14.0"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_System_LibraryLoader", "Win32_System_Com", "Win32_System_Ole", "Win32_System_SystemServices", "Win32_Media_Speech", "Win32_Media_Audio", "Win32_UI_WindowsAndMessaging", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_Controls_Dialogs", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_Shell_PropertiesSystem", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Input_Ime", "Win32_Globalization", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_Graphics_Imaging", "Win32_Graphics_Imaging_D2D", "Data_Pdf", "Storage", "Storage_Streams", "Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Registry", "Win32_System_Com_StructuredStorage", "Win32_System_Variant", "Media_Ocr", "Graphics_Imaging", "Globalization", "Foundation_Collections", "Win32_System_WinRT"] }
+windows-core = "0.62.2"
+windows-numerics = "0.3.1"
+
+# macOS 壳：AppKit 绑定（objc2 全家桶）+ GCD；Skia 后端从 inkcove-render 搬入本 crate。
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", features = ["NSArray", "NSAttributedString", "NSDictionary", "NSEnumerator", "NSGeometry", "NSObject", "NSRange", "NSString", "NSTimer", "NSProcessInfo", "NSThread", "NSURL", "NSValue", "NSNotification", "NSFileManager", "NSUserDefaults", "NSRunLoop", "NSData", "NSError"] }
+objc2-app-kit = { version = "0.3.2", features = ["NSApplication", "NSResponder", "NSView", "NSWindow", "NSEvent", "NSTextInputClient", "NSTextInputContext", "NSMenu", "NSMenuItem", "NSPasteboard", "NSOpenPanel", "NSPanel", "NSScreen", "NSAppearance", "NSColor", "NSImage", "NSGraphicsContext", "NSCursor", "NSLayoutConstraint", "NSWindowController", "NSButton", "NSSavePanel", "NSWorkspace", "NSRunningApplication", "NSStringDrawing", "NSFont", "NSAttributedString", "NSAlert", "NSTextView", "NSTextContainer", "NSScrollView", "NSText", "NSTextField", "NSControl", "NSBitmapImageRep", "NSImageRep", "objc2-quartz-core"] }
+objc2-core-graphics = { version = "0.3.2", features = ["CGImage", "CGDataProvider", "CGColorSpace", "CGColor", "CGBitmapContext", "CGGeometry", "CGContext"] }
+dispatch2 = "0.3.1"
+objc2-quartz-core = "0.3.2"
+objc2-core-foundation = "0.3.2"
+skia-safe = "0.159"
+rustybuzz = "0.20"
+fontdb = "0.24"
+ttf-parser = "0.25"
+image = { version = "0.25", default-features = false, features = ["webp", "png", "jpeg"] }
 
 [build-dependencies]
 embed-resource = "=3.0.6"

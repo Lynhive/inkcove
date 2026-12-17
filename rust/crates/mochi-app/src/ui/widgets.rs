@@ -168,7 +168,31 @@ impl TextField {
     /// 按键。`key` 是 Win32 虚拟键码；这里只认导航/删除/回车/Esc/全选。
     pub fn key(&mut self, key: u16, shift: bool, ctrl: bool) -> FieldKey {
         self.vertical_goal = None;
+        #[cfg(windows)]
         use windows::Win32::UI::Input::KeyboardAndMouse::{
+            VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT,
+            VK_UP,
+        };
+        // macOS 不编译 Windows 绑定；键码是同一套数字虚拟键码（阶段 2 的 AppKit 壳
+        // 另做 NSEvent.keyCode 映射，这里只保留控件自身的导航键语义）。
+        #[cfg(not(windows))]
+        mod vk {
+            #[derive(Clone, Copy)]
+            pub struct Vk(pub u16);
+            pub const VK_BACK: Vk = Vk(0x08);
+            pub const VK_DELETE: Vk = Vk(0x2E);
+            pub const VK_DOWN: Vk = Vk(0x28);
+            pub const VK_END: Vk = Vk(0x23);
+            pub const VK_ESCAPE: Vk = Vk(0x1B);
+            pub const VK_HOME: Vk = Vk(0x24);
+            pub const VK_LEFT: Vk = Vk(0x25);
+            pub const VK_RETURN: Vk = Vk(0x0D);
+            pub const VK_RIGHT: Vk = Vk(0x27);
+            pub const VK_UP: Vk = Vk(0x26);
+            pub use Vk as _VkType;
+        }
+        #[cfg(not(windows))]
+        use vk::{
             VK_BACK, VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_RETURN, VK_RIGHT,
             VK_UP,
         };

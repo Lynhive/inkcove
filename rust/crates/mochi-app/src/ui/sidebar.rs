@@ -9,7 +9,7 @@ use super::layout::Rect;
 use super::text::{self, Emphasis};
 use super::theme::{self, Palette};
 use super::widgets::{FieldLook, TextField};
-use crate::shell::Row;
+use crate::ui::tree_row::Row;
 
 /// `fileTreeItemSize`。
 pub fn row_height() -> f32 {
@@ -1186,5 +1186,5 @@ fn paint_highlighted(
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests;

@@ -25,6 +25,7 @@ impl SettingsFixture {
 /// owner models the real main's runtime across independent test threads; its
 /// lifetime matches windows-rs' process-global activation-factory caches. Normal
 /// application/embedding owners are RAII and never use this test-only owner.
+#[cfg(windows)]
 pub(crate) fn keep_winrt_runtime() {
     static RUNTIME: std::sync::OnceLock<Arc<mochi_platform::com::WinRtRuntime>> =
         std::sync::OnceLock::new();

@@ -453,6 +453,8 @@ pub struct State {
     pub error: Option<String>,
     /// 打开面板时快照的插件命令。
     pub extra: Vec<ExtraCommand>,
+    /// C-008：macOS 上做不了的命令 → 置灰（回车不执行）。
+    pub disabled: Vec<CommandAction>,
 }
 
 impl State {
@@ -474,6 +476,7 @@ impl State {
             loading: false,
             error: None,
             extra: Vec::new(),
+            disabled: Vec::new(),
         }
     }
 
@@ -893,7 +896,8 @@ pub fn paint(list: &mut DrawList, viewport: Rect, lay: &Layout, state: &mut Stat
             }
             RowKind::Command(ci) => {
                 let selected = item_index == state.selected;
-                paint_row_bg(list, *r, selected, p);
+                let disabled = state.disabled.contains(&COMMANDS[*ci].action);
+                paint_row_bg(list, *r, selected && !disabled, p);
                 let c = &COMMANDS[*ci];
                 let icon_rect = Rect::new(
                     r.left + row_pad_x(),
@@ -901,7 +905,12 @@ pub fn paint(list: &mut DrawList, viewport: Rect, lay: &Layout, state: &mut Stat
                     r.left + row_pad_x() + 18.0,
                     r.bottom,
                 );
-                list.icon_centered(icon_rect, c.icon, 18.0, p.foreground);
+                list.icon_centered(
+                    icon_rect,
+                    c.icon,
+                    18.0,
+                    if disabled { p.muted } else { p.foreground },
+                );
                 let text_left = icon_rect.right + 12.0;
                 let mut right = r.right - row_pad_x();
                 if let Some(sc) = c.shortcut {
@@ -931,7 +940,7 @@ pub fn paint(list: &mut DrawList, viewport: Rect, lay: &Layout, state: &mut Stat
                     ),
                     tr(c.label_key),
                     TextStyle::Label,
-                    p.foreground,
+                    if disabled { p.muted } else { p.foreground },
                     Align::Leading,
                     Emphasis::Bold,
                 );

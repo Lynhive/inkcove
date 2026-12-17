@@ -127,7 +127,7 @@ pub fn tab(list: &mut DrawList, r: Rect, label: &str, active: bool, hovered: boo
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests {
     use super::*;
     use crate::ui::{agenda, agent_config, settings, template_picker, templates, views};
